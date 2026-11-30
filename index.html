@@ -1742,7 +1742,7 @@ const DISTRICTS = ['DADRA AND NAGAR HAVELI', 'DAMAN', 'DIU'];
 let currentPage = 1;
 let snsRaw = null, hrlRaw = null;
 let snsName = '', hrlName = '';
-let snsEvents = [], hrlEvents = [];
+let snsEvents = [], hrlEvents = [], hrlAllEvents = [];
 let snsSkippedRows = 0, hrlSkippedRows = 0;
 let p2DateMode = 'month';
 let p2Start = '', p2End = '';
@@ -2918,6 +2918,22 @@ function indexActivityRows(rawRows) {
   return { events, skipped };
 }
 
+function indexAllHrlRows(rawRows) {
+  // Indexes ALL HRL rows regardless of masterById match (for district totals & KPIs)
+  if (!rawRows || !rawRows.length) return [];
+  const events = [];
+  for (const r of rawRows) {
+    const c = parseCountVal(r['Count'] ?? r['Token Count'] ?? r['Tokens'] ?? r['HRL Count']);
+    if (c <= 0) continue;
+    const d = parseActivityDate(r['Date'] || r['Date of Token Issue'] || r['Activity Date']);
+    if (!d) continue;
+    const dist = String(r['District'] || '').trim().toUpperCase();
+    if (!dist) continue;
+    events.push({ dist, d, c });
+  }
+  return events;
+}
+
 function rebuildActivityIndex() {
   const s = indexActivityRows(snsRaw);
   snsEvents = s.events;
@@ -2925,6 +2941,7 @@ function rebuildActivityIndex() {
   const h = indexActivityRows(hrlRaw);
   hrlEvents = h.events;
   hrlSkippedRows = h.skipped;
+  hrlAllEvents = indexAllHrlRows(hrlRaw);
 }
 
 function inP2Period(dateIso) {
@@ -2981,12 +2998,25 @@ function renderP2DistrictTable(tbodyId, kind) {
   tb.innerHTML = '';
   let gAppr = 0, gAct = 0, gPeriod = 0, gTotal = 0;
 
+  // For HRL: pre-aggregate ALL raw HRL events by district (ignoring masterById)
+  let hrlDistPeriod = {}, hrlDistTotal = {};
+  if (kind === 'hrl') {
+    for (const ev of hrlAllEvents) {
+      hrlDistTotal[ev.dist] = (hrlDistTotal[ev.dist] || 0) + ev.c;
+      if (inP2Period(ev.d)) hrlDistPeriod[ev.dist] = (hrlDistPeriod[ev.dist] || 0) + ev.c;
+    }
+  }
+
   for (const dist of DISTRICTS) {
     const rows = p2FacStats.filter(r => r.district === dist);
     const apprCnt = rows.length;
     const actCnt = rows.filter(r => kind === 'sns' ? r.pSns > 0 : r.pHrl > 0).length;
-    const pSum = rows.reduce((acc, r) => acc + (kind === 'sns' ? r.pSns : r.pHrl), 0);
-    const tSum = rows.reduce((acc, r) => acc + (kind === 'sns' ? r.tSns : r.tHrl), 0);
+    const pSum = kind === 'sns'
+      ? rows.reduce((acc, r) => acc + r.pSns, 0)
+      : (hrlDistPeriod[dist] || 0);
+    const tSum = kind === 'sns'
+      ? rows.reduce((acc, r) => acc + r.tSns, 0)
+      : (hrlDistTotal[dist] || 0);
     gAppr += apprCnt; gAct += actCnt; gPeriod += pSum; gTotal += tSum;
     const pct = apprCnt > 0 ? ((actCnt / apprCnt) * 100).toFixed(1) + '%' : '—';
     const actLabel = kind === 'sns' ? 'Active in S&S' : 'Active in HRL';
@@ -3002,6 +3032,11 @@ function renderP2DistrictTable(tbodyId, kind) {
     tb.appendChild(tr);
   }
 
+  // Grand total — for HRL, sum all districts from hrlAllEvents
+  if (kind === 'hrl') {
+    gPeriod = Object.values(hrlDistPeriod).reduce((s, v) => s + v, 0);
+    gTotal  = Object.values(hrlDistTotal).reduce((s, v) => s + v, 0);
+  }
   const gPct = gAppr > 0 ? ((gAct / gAppr) * 100).toFixed(1) + '%' : '—';
   const tr = document.createElement('tr');
   tr.className = 'grand-row';
@@ -3030,8 +3065,9 @@ function renderP2Dashboard() {
   const hrlAct = p2FacStats.filter(r => r.pHrl > 0).length;
   const pTok = p2FacStats.reduce((s, r) => s + r.pSns, 0);
   const tTok = p2FacStats.reduce((s, r) => s + r.tSns, 0);
-  const pHrl = p2FacStats.reduce((s, r) => s + r.pHrl, 0);
-  const tHrl = p2FacStats.reduce((s, r) => s + r.tHrl, 0);
+  // HRL KPIs: count ALL raw HRL rows (not just master-matched facilities)
+  const pHrl = hrlAllEvents.reduce((s, ev) => s + (inP2Period(ev.d) ? ev.c : 0), 0);
+  const tHrl = hrlAllEvents.reduce((s, ev) => s + ev.c, 0);
 
   const snsPct = apprCnt > 0 ? ((snsAct / apprCnt) * 100).toFixed(1) : '0.0';
   const hrlPct = apprCnt > 0 ? ((hrlAct / apprCnt) * 100).toFixed(1) : '0.0';
@@ -3203,12 +3239,24 @@ function filterP2FacList() {
 function exportP2DistrictCSV(kind) {
   if (!p2FacStats.length) return;
   const label = kind === 'sns' ? 'Tokens' : 'HRL';
+  // For HRL: build district maps from ALL raw HRL events
+  let hrlExpPeriod = {}, hrlExpTotal = {};
+  if (kind === 'hrl') {
+    for (const ev of hrlAllEvents) {
+      hrlExpTotal[ev.dist] = (hrlExpTotal[ev.dist] || 0) + ev.c;
+      if (inP2Period(ev.d)) hrlExpPeriod[ev.dist] = (hrlExpPeriod[ev.dist] || 0) + ev.c;
+    }
+  }
   const data = DISTRICTS.map(d => {
     const rows = p2FacStats.filter(r => r.district === d);
     const apprCnt = rows.length;
     const actCnt = rows.filter(r => kind === 'sns' ? r.pSns > 0 : r.pHrl > 0).length;
-    const pSum = rows.reduce((s, r) => s + (kind === 'sns' ? r.pSns : r.pHrl), 0);
-    const tSum = rows.reduce((s, r) => s + (kind === 'sns' ? r.tSns : r.tHrl), 0);
+    const pSum = kind === 'sns'
+      ? rows.reduce((s, r) => s + r.pSns, 0)
+      : (hrlExpPeriod[d] || 0);
+    const tSum = kind === 'sns'
+      ? rows.reduce((s, r) => s + r.tSns, 0)
+      : (hrlExpTotal[d] || 0);
     return {
       'District': tc(d), 'Ownership': ownershipFilter, 'Period': getP2PeriodLabel(),
       'Approved HFR': apprCnt, 'Active Facilities (Period)': actCnt,
