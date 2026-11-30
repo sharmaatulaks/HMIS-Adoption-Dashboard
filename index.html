@@ -530,13 +530,16 @@
     /* District Layout */
     .district-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
       align-items: start;
     }
+    .district-grid > * {
+      min-width: 0;
+    }
     @media (min-width: 1024px) {
       .district-grid {
-        grid-template-columns: 7fr 5fr;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       }
     }
     .progress-box {
@@ -564,11 +567,31 @@
 
     /* ─── TABLES ─── */
     .table-scroll {
-      overflow: auto;
+      overflow-x: auto;
+      overflow-y: auto;
+      max-width: 100%;
       border-radius: 10px;
       border: 1px solid #cbd5e1;
       background: #ffffff;
       -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #94a3b8 #f1f5f9;
+    }
+    .table-scroll::-webkit-scrollbar {
+      height: 9px;
+      width: 9px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 0 0 10px 10px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+      border: 2px solid #f1f5f9;
+    }
+    .table-scroll::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
     }
     .dtable {
       border-collapse: separate;
@@ -885,10 +908,13 @@
     }
     .date-input:focus { outline: none; border-color: var(--blue); }
     .p2-dual-grid {
-      display: grid; grid-template-columns: 1fr; gap: 16px;
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
+    }
+    .p2-dual-grid > * {
+      min-width: 0;
     }
     @media (min-width: 1024px) {
-      .p2-dual-grid { grid-template-columns: 1fr 1fr; }
+      .p2-dual-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     }
     .upload-subdivider {
       margin: 14px 0 10px; padding-top: 12px; border-top: 1px dashed #cbd5e1;
