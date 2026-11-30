@@ -641,14 +641,32 @@
       white-space: nowrap;
       background: #f8fafc;
     }
-    .sticky-col thead th:first-child,
+    .dist-short { display: none; }
+    .dist-full  { display: inline; }
+    .sticky-col thead th.row-th,
     .sticky-col tbody td:first-child {
       position: sticky;
       left: 0;
       z-index: 5;
       box-shadow: 2px 0 4px rgba(15, 23, 42, 0.06);
     }
-    .sticky-col thead th:first-child { z-index: 10; }
+    .sticky-col thead th.row-th { z-index: 10; }
+    @media (max-width: 767px) {
+      .dist-full  { display: none; }
+      .dist-short { display: inline; }
+      .dtable thead th,
+      .dtable tbody td {
+        padding: 7px 8px;
+        font-size: 11.5px;
+      }
+      .sticky-col thead th.row-th,
+      .sticky-col tbody td:first-child {
+        white-space: normal;
+        min-width: 76px;
+        max-width: 105px;
+        line-height: 1.25;
+      }
+    }
 
     .dtable tbody tr.grand-row td {
       background: #fef3c7 !important;
@@ -2411,7 +2429,7 @@ function renderDistrict() {
 
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td class="row-label">${tc(dist)}</td>
+      <td class="row-label">${distLabelHtml(dist)}</td>
       <td style="font-weight:700;">${tot}</td>
       <td class="cell-adopted"><span class="clickable-num" onclick="drillDown('${dist}', '', 'Facility is ABDM Enabled')">${adp}</span></td>
       <td class="${pnd > 0 ? 'cell-pending' : 'cell-adopted'}"><span class="clickable-num" onclick="drillDown('${dist}', '', 'Pending')">${pnd}</span></td>
@@ -2471,7 +2489,7 @@ function renderFacType() {
   thead.innerHTML = `
     <tr>
       <th class="row-th" rowspan="2">Facility Type</th>
-      ${DISTRICTS.map(d => `<th class="th-sub" colspan="3">${tc(d)}</th>`).join('')}
+      ${DISTRICTS.map(d => `<th class="th-sub" colspan="3">${distLabelHtml(d)}</th>`).join('')}
       <th class="th-sub" colspan="3">U.T of DNH &amp; DD</th>
       <th class="th-amber" rowspan="2">Grand Total</th>
     </tr>
@@ -2531,7 +2549,7 @@ function renderHMIS() {
   const list = getActiveMasterList();
   DISTRICTS.forEach((d, i) => {
     const el = document.getElementById(`hmisD${i + 1}`);
-    if (el) el.textContent = tc(d);
+    if (el) el.innerHTML = distLabelHtml(d);
   });
 
   const sc = document.getElementById('hmisDistSlicers');
@@ -3049,7 +3067,7 @@ function renderP2DistrictTable(tbodyId, kind) {
 
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td class="row-label">${tc(dist)}</td>
+      <td class="row-label">${distLabelHtml(dist)}</td>
       <td style="font-weight:700;">${apprCnt}</td>
       <td class="cell-adopted"><span class="clickable-num" onclick="drillDownP2('${dist}','${actLabel}')">${actCnt}</span></td>
       <td style="font-weight:700; color:#b45309;">${pct}</td>
@@ -3317,6 +3335,9 @@ function switchTab(id, btn) {
 
 const tc = s => String(s || '').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
 const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const distLabelHtml = d => d === 'DADRA AND NAGAR HAVELI'
+  ? '<span class="dist-full">Dadra And Nagar Haveli</span><span class="dist-short">DNH</span>'
+  : esc(tc(d));
 
 // =====================================================================
 // INIT
