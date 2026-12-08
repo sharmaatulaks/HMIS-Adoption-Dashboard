@@ -2001,7 +2001,7 @@ async function loadFiles(fileList, k, append) {
 async function fetchFirstExisting(paths) {
   for (const url of paths) {
     try {
-      const res = await fetch(encodeURI(url));
+      const res = await fetch(encodeURI(url), { cache: 'no-store' });
       if (res.ok) return { name: url.split('/').pop(), buf: await res.arrayBuffer() };
     } catch (_) { /* ignore missing optional file */ }
   }
@@ -2011,9 +2011,9 @@ async function fetchFirstExisting(paths) {
 async function loadSavedDataFolder(silent = false) {
   try {
     const [r1, r2, r1Pub, snsFile, hrlFile] = await Promise.all([
-      fetch('./data/facility_details.xlsx'),
-      fetch('./data/ABDM_Enabled_Facilities.csv'),
-      fetch('./data/public_facility_details.xlsx').catch(() => null),
+      fetch('./data/facility_details.xlsx', { cache: 'no-store' }),
+      fetch('./data/ABDM_Enabled_Facilities.csv', { cache: 'no-store' }),
+      fetch('./data/public_facility_details.xlsx', { cache: 'no-store' }).catch(() => null),
       fetchFirstExisting([
         './data/Scan and Share_details.csv',
         './data/Scan and Share_details.xlsx',
@@ -3035,11 +3035,16 @@ function indexAllHrlRows(rawRows) {
     if (c <= 0) continue;
     const d = parseActivityDate(r['Date'] || r['Date of Token Issue'] || r['Activity Date']);
     if (!d) continue;
-    const dist = String(r['District'] || '').trim().toUpperCase();
+    const dist = nd(r['District'] || r['District Name']);
     if (!dist) continue;
-    events.push({ dist, d, c });
+    const own = normalizeOwnership(r['Ownership'] || r['Facility Ownership']);
+    events.push({ dist, own, d, c });
   }
   return events;
+}
+
+function matchHrlEventOwnership(ev) {
+  return ownershipFilter === 'Total' || !ev.own || ev.own === ownershipFilter;
 }
 
 function rebuildActivityIndex() {
@@ -3106,10 +3111,11 @@ function renderP2DistrictTable(tbodyId, kind) {
   tb.innerHTML = '';
   let gAppr = 0, gAct = 0, gPeriod = 0, gTotal = 0;
 
-  // For HRL: pre-aggregate ALL raw HRL events by district (ignoring masterById)
+  // For HRL: pre-aggregate ALL raw HRL events by district (ignoring masterById, respecting ownershipFilter)
   let hrlDistPeriod = {}, hrlDistTotal = {};
   if (kind === 'hrl') {
     for (const ev of hrlAllEvents) {
+      if (!matchHrlEventOwnership(ev)) continue;
       hrlDistTotal[ev.dist] = (hrlDistTotal[ev.dist] || 0) + ev.c;
       if (inP2Period(ev.d)) hrlDistPeriod[ev.dist] = (hrlDistPeriod[ev.dist] || 0) + ev.c;
     }
@@ -3173,9 +3179,9 @@ function renderP2Dashboard() {
   const hrlAct = p2FacStats.filter(r => r.pHrl > 0).length;
   const pTok = p2FacStats.reduce((s, r) => s + r.pSns, 0);
   const tTok = p2FacStats.reduce((s, r) => s + r.tSns, 0);
-  // HRL KPIs: count ALL raw HRL rows (not just master-matched facilities)
-  const pHrl = hrlAllEvents.reduce((s, ev) => s + (inP2Period(ev.d) ? ev.c : 0), 0);
-  const tHrl = hrlAllEvents.reduce((s, ev) => s + ev.c, 0);
+  // HRL KPIs: count ALL raw HRL rows matching ownershipFilter (not just master-matched facilities)
+  const pHrl = hrlAllEvents.reduce((s, ev) => s + (matchHrlEventOwnership(ev) && inP2Period(ev.d) ? ev.c : 0), 0);
+  const tHrl = hrlAllEvents.reduce((s, ev) => s + (matchHrlEventOwnership(ev) ? ev.c : 0), 0);
 
   const snsPct = apprCnt > 0 ? ((snsAct / apprCnt) * 100).toFixed(1) : '0.0';
   const hrlPct = apprCnt > 0 ? ((hrlAct / apprCnt) * 100).toFixed(1) : '0.0';
@@ -3198,7 +3204,7 @@ function renderP2Dashboard() {
 
   const skipEl = document.getElementById('p2SkippedNote');
   if (snsSkippedRows > 0 || hrlSkippedRows > 0) {
-    skipEl.textContent = `* Excluded historical/deactivated rows with Facility ID not found in Active Approved HFR Master — S&S: ${snsSkippedRows.toLocaleString('en-IN')} rows, HRL: ${hrlSkippedRows.toLocaleString('en-IN')} rows.`;
+    skipEl.textContent = `* Facility Activity List & S&S totals include Active Approved HFR facilities only (unmatched Facility ID rows — S&S: ${snsSkippedRows.toLocaleString('en-IN')}, HRL Facility List: ${hrlSkippedRows.toLocaleString('en-IN')}). HRL KPI & District totals include ALL HRL records.`;
     skipEl.classList.remove('hidden');
   } else {
     skipEl.classList.add('hidden');
@@ -3347,10 +3353,11 @@ function filterP2FacList() {
 function exportP2DistrictCSV(kind) {
   if (!p2FacStats.length) return;
   const label = kind === 'sns' ? 'Tokens' : 'HRL';
-  // For HRL: build district maps from ALL raw HRL events
+  // For HRL: build district maps from ALL raw HRL events matching ownershipFilter
   let hrlExpPeriod = {}, hrlExpTotal = {};
   if (kind === 'hrl') {
     for (const ev of hrlAllEvents) {
+      if (!matchHrlEventOwnership(ev)) continue;
       hrlExpTotal[ev.dist] = (hrlExpTotal[ev.dist] || 0) + ev.c;
       if (inP2Period(ev.d)) hrlExpPeriod[ev.dist] = (hrlExpPeriod[ev.dist] || 0) + ev.c;
     }
