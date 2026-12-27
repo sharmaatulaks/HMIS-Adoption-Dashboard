@@ -142,15 +142,22 @@
     bg.onclick = function (e) { if (e.target === bg) bg.remove(); };
     document.getElementById('pwaQrClose').onclick = function () { bg.remove(); };
 
+    var qrObj = null;
     var qrSvgStr = '';
+    var logoImg = new Image();
+    var logoReady = false;
+    logoImg.onload = function () { logoReady = true; };
+    logoImg.onerror = function () { logoReady = true; };
+    logoImg.src = './icons/icon-192.png';
+
     ensureQrLib(function () {
       var box = document.getElementById('pwaQrBox');
       if (!box) return;
       if (typeof window.qrcode === 'function') {
-        var qr = window.qrcode(0, 'M');
-        qr.addData(shareUrl);
-        qr.make();
-        qrSvgStr = qr.createSvgTag({ scalable: true, margin: 2 });
+        qrObj = window.qrcode(0, 'M');
+        qrObj.addData(shareUrl);
+        qrObj.make();
+        qrSvgStr = qrObj.createSvgTag({ scalable: true, margin: 2 });
         box.innerHTML = qrSvgStr;
         var sv = box.querySelector('svg');
         if (sv) { sv.style.width = '100%'; sv.style.height = '100%'; }
@@ -193,35 +200,147 @@
       setTimeout(function () { document.body.classList.remove('pwa-printing-qr'); }, 500);
     };
 
-    document.getElementById('pwaQrDl').onclick = function () {
-      if (!qrSvgStr) return;
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function renderAndDownloadQrPng() {
       var msg = document.getElementById('pwaQrMsg');
-      var img = new Image();
-      var svgBlob = new Blob([qrSvgStr.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" ')], { type: 'image/svg+xml;charset=utf-8' });
-      var blobUrl = URL.createObjectURL(svgBlob);
-      img.onload = function () {
+      try {
+        var W = 720, H = 940;
         var c = document.createElement('canvas');
-        c.width = 620; c.height = 740;
+        c.width = W; c.height = H;
         var ctx = c.getContext('2d');
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
-        ctx.strokeStyle = THEME; ctx.lineWidth = 10; ctx.strokeRect(16, 16, c.width - 32, c.height - 32);
-        ctx.fillStyle = THEME; ctx.font = 'bold 28px system-ui, Segoe UI, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(APP_NAME, 310, 74);
-        ctx.fillStyle = '#475569'; ctx.font = '600 17px system-ui, Segoe UI, sans-serif';
-        ctx.fillText(APP_SUB, 310, 108);
-        ctx.drawImage(img, 70, 134, 480, 480);
-        ctx.fillStyle = THEME; ctx.font = 'bold 22px system-ui, Segoe UI, sans-serif';
-        ctx.fillText('Scan to Open & Add to Home Screen', 310, 654);
-        ctx.fillStyle = '#64748b'; ctx.font = '14px system-ui, Segoe UI, sans-serif';
-        ctx.fillText(shareUrl.slice(0, 68), 310, 690);
-        URL.revokeObjectURL(blobUrl);
+        var fontStack = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+
+        // White background + rounded outer border (matching Print Poster / PDF)
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+        drawRoundRect(ctx, 20, 20, W - 40, H - 40, 32);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = THEME;
+        ctx.lineWidth = 6;
+        ctx.stroke();
+
+        // Top app logo (rounded square with subtle border, matching PDF)
+        var logoSize = 110;
+        var logoX = (W - logoSize) / 2;
+        var logoY = 66;
+        if (logoImg.complete && logoImg.naturalWidth > 0) {
+          ctx.save();
+          drawRoundRect(ctx, logoX, logoY, logoSize, logoSize, 24);
+          ctx.clip();
+          ctx.drawImage(logoImg, logoX, logoY, logoSize, logoSize);
+          ctx.restore();
+          drawRoundRect(ctx, logoX, logoY, logoSize, logoSize, 24);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // Title & subtitle
+        ctx.textAlign = 'center';
+        ctx.fillStyle = THEME;
+        ctx.font = '800 34px ' + fontStack;
+        ctx.fillText(APP_NAME, W / 2, 224, 620);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '700 20px ' + fontStack;
+        ctx.fillText(APP_SUB, W / 2, 260, 620);
+
+        // Rounded QR container box
+        var boxSize = 404;
+        var boxX = (W - boxSize) / 2;
+        var boxY = 296;
+        drawRoundRect(ctx, boxX, boxY, boxSize, boxSize, 24);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Draw QR modules directly on canvas (crisp integer cells, no SVG XML bug)
+        var count = qrObj.getModuleCount();
+        var margin = 2;
+        var total = count + margin * 2;
+        var qrArea = 368;
+        var cell = Math.floor(qrArea / total);
+        var drawSize = cell * total;
+        var offsetX = boxX + Math.floor((boxSize - drawSize) / 2);
+        var offsetY = boxY + Math.floor((boxSize - drawSize) / 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(offsetX, offsetY, drawSize, drawSize);
+        ctx.fillStyle = '#000000';
+        for (var r = 0; r < count; r++) {
+          for (var col = 0; col < count; col++) {
+            if (qrObj.isDark(r, col)) {
+              ctx.fillRect(offsetX + (col + margin) * cell, offsetY + (r + margin) * cell, cell, cell);
+            }
+          }
+        }
+
+        // Bottom CTA (matches PDF poster wording)
+        ctx.fillStyle = THEME;
+        ctx.font = '800 27px ' + fontStack;
+        ctx.fillText('Scan to Open & Save to Phone', W / 2, 764, 620);
+
+        // Full URL (wrap cleanly onto 2 lines if needed)
+        ctx.fillStyle = '#64748b';
+        ctx.font = '17px ' + fontStack;
+        if (ctx.measureText(shareUrl).width <= 600) {
+          ctx.fillText(shareUrl, W / 2, 810, 600);
+        } else {
+          var splitAt = shareUrl.lastIndexOf('/', Math.ceil(shareUrl.length / 2));
+          if (splitAt < 10) splitAt = Math.ceil(shareUrl.length / 2);
+          var line1 = shareUrl.slice(0, splitAt + 1);
+          var line2 = shareUrl.slice(splitAt + 1);
+          ctx.fillText(line1, W / 2, 804, 600);
+          ctx.fillText(line2, W / 2, 830, 600);
+        }
+
+        var fileName = APP_SHORT.replace(/[^a-zA-Z0-9]+/g, '_') + '_QR.png';
         var a = document.createElement('a');
-        a.download = APP_SHORT.replace(/[^a-zA-Z0-9]+/g, '_') + '_QR.png';
+        a.download = fileName;
         a.href = c.toDataURL('image/png');
+        document.body.appendChild(a);
         a.click();
-        if (msg) msg.textContent = 'QR PNG downloaded!';
-      };
-      img.src = blobUrl;
+        a.remove();
+        if (msg) { msg.style.color = '#059669'; msg.textContent = 'QR PNG downloaded!'; }
+      } catch (err) {
+        if (msg) { msg.style.color = '#dc2626'; msg.textContent = 'Could not generate PNG: ' + (err && err.message ? err.message : 'unknown error'); }
+      }
+    }
+
+    document.getElementById('pwaQrDl').onclick = function () {
+      var msg = document.getElementById('pwaQrMsg');
+      if (!qrObj) {
+        if (msg) { msg.style.color = '#dc2626'; msg.textContent = 'QR code is not ready yet. Please wait a moment.'; }
+        return;
+      }
+      if (logoReady || logoImg.complete) {
+        renderAndDownloadQrPng();
+      } else {
+        var done = false;
+        var finish = function () {
+          if (done) return;
+          done = true;
+          renderAndDownloadQrPng();
+        };
+        logoImg.addEventListener('load', finish, { once: true });
+        logoImg.addEventListener('error', finish, { once: true });
+        setTimeout(finish, 1000);
+      }
     };
   }
 
