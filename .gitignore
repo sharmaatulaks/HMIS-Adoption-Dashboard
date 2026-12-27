@@ -1,0 +1,7 @@
+# One-time Playwright recording (may capture login inputs — never commit)
+abdm_recorded_raw.py
+
+# Python bytecode & temp files
+__pycache__/
+*.py[cod]
+*.tmp
