@@ -19,6 +19,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import importlib.util
+import json
 import os
 import shutil
 import subprocess
@@ -224,6 +225,48 @@ def show_summary(
     print("=" * 96)
 
 
+def write_data_manifest() -> Path:
+    """Regenerate data/manifest.json listing all CSV/Excel files currently in data/."""
+    allowed_exts = {".csv", ".xlsx", ".xls"}
+    files = sorted(
+        p.name
+        for p in DATA_DIR.iterdir()
+        if p.is_file()
+        and p.suffix.lower() in allowed_exts
+        and not p.name.startswith("~$")
+        and not p.name.startswith(".")
+    )
+    manifest_path = DATA_DIR / "manifest.json"
+    manifest_path.write_text(
+        json.dumps({"files": files}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return manifest_path
+
+
+def find_existing_match(target_name: str) -> Path:
+    """
+    If data/ already contains a file matching target_name via LIKE rules
+    (e.g., a manually downloaded portal CSV), replace that file in place;
+    otherwise save under target_name.
+    """
+    exact = DATA_DIR / target_name
+    if exact.is_file():
+        return exact
+    matches = []
+    for p in DATA_DIR.iterdir():
+        if not p.is_file() or p.suffix.lower() != ".csv":
+            continue
+        if p.name.startswith("~$") or p.name.startswith("."):
+            continue
+        _, _, header = inspect_csv(p)
+        if classify_download(p.name, header) == target_name:
+            matches.append(p)
+    if matches:
+        return sorted(matches, key=lambda x: x.stat().st_mtime, reverse=True)[0]
+    return exact
+
+
 def push_to_github(updated_files: list[str]) -> None:
     git_exe = find_git()
     if not git_exe:
@@ -231,6 +274,8 @@ def push_to_github(updated_files: list[str]) -> None:
         return
 
     rel_paths = [f"data/{name}" for name in updated_files]
+    if (DATA_DIR / "manifest.json").is_file():
+        rel_paths.append("data/manifest.json")
     today_str = dt.date.today().isoformat()
     msg = f"Update ABDM dashboard CSV data ({today_str})"
 
@@ -285,10 +330,10 @@ def main() -> int:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     today = dt.date.today()
 
-    # Record current file stats before updating
+    # Record current file stats before updating (supports LIKE filenames)
     old_stats: dict[str, tuple[int, int]] = {}
     for name in TARGET_FILES:
-        r, s, _ = inspect_csv(DATA_DIR / name)
+        r, s, _ = inspect_csv(find_existing_match(name))
         old_stats[name] = (r, s)
 
     workflow_fn = load_workflow()
@@ -333,7 +378,7 @@ def main() -> int:
             except Exception:
                 pass
 
-        # Validate & replace target CSVs directly inside data/ (no backup folder)
+        # Validate & replace matching CSVs inside data/ (supports LIKE filenames, no backup folder)
         updated_files: list[str] = []
         new_stats: dict[str, tuple[int, int]] = dict(old_stats)
 
@@ -346,10 +391,13 @@ def main() -> int:
             if rows < 1:
                 print(f"[!] {name} is empty (0 data rows) — keeping existing file unchanged.")
                 continue
-            dest = DATA_DIR / name
+            dest = find_existing_match(name)
             shutil.copyfile(src, dest)
             new_stats[name] = (rows, size)
-            updated_files.append(name)
+            updated_files.append(dest.name)
+
+        if updated_files:
+            write_data_manifest()
 
     if not updated_files:
         print("\nNo files were updated.")
@@ -357,7 +405,7 @@ def main() -> int:
 
     latest_dates: dict[str, str] = {}
     for name in TARGET_FILES:
-        latest_dates[name] = get_latest_date(DATA_DIR / name)
+        latest_dates[name] = get_latest_date(find_existing_match(name))
 
     show_summary(old_stats, new_stats, latest_dates)
     print(f"\nUpdated {len(updated_files)} of {len(TARGET_FILES)} CSV file(s) in data/.")

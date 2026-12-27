@@ -130,6 +130,36 @@ try {
             if ($fIdx -ge 0) { $rawTarget = $rawTarget.Substring(0, $fIdx) }
 
             $decodedPath = [System.Uri]::UnescapeDataString($rawTarget)
+
+            # Live listing of data/ folder for flexible filename ("LIKE") matching
+            if ($decodedPath -eq '/api/data-files') {
+                $dataDir = [System.IO.Path]::Combine($rootFull, 'data')
+                $allowedExts = @('.csv', '.xlsx', '.xls')
+                $items = @()
+                if (Test-Path -LiteralPath $dataDir -PathType Container) {
+                    $items = @(
+                        Get-ChildItem -LiteralPath $dataDir -File |
+                        Where-Object {
+                            ($allowedExts -contains $_.Extension.ToLowerInvariant()) -and
+                            (-not $_.Name.StartsWith('~$')) -and
+                            (-not $_.Name.StartsWith('.'))
+                        } |
+                        Sort-Object Name |
+                        ForEach-Object {
+                            @{
+                                name  = $_.Name
+                                mtime = $_.LastWriteTimeUtc.ToString('o')
+                                size  = $_.Length
+                            }
+                        }
+                    )
+                }
+                $json = (@{ files = $items } | ConvertTo-Json -Depth 4 -Compress)
+                $jsonBytes = [System.Text.Encoding]::UTF8.GetBytes($json)
+                Send-HttpResponse -Stream $stream -StatusCode 200 -ReasonPhrase "OK" -ContentType "application/json; charset=utf-8" -Body $jsonBytes -HeadOnly ($method -eq 'HEAD')
+                continue
+            }
+
             if ($decodedPath -eq '/' -or $decodedPath -eq '') {
                 $decodedPath = '/index.html'
             }

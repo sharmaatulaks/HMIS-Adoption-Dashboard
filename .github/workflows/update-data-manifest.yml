@@ -1,0 +1,55 @@
+name: Update data manifest
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/**'
+      - '!data/manifest.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate data/manifest.json
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib
+
+          data_dir = pathlib.Path("data")
+          exts = {".csv", ".xlsx", ".xls"}
+          files = sorted(
+              p.name
+              for p in data_dir.iterdir()
+              if p.is_file()
+              and p.suffix.lower() in exts
+              and not p.name.startswith("~$")
+              and not p.name.startswith(".")
+          )
+          manifest_path = data_dir / "manifest.json"
+          manifest_path.write_text(
+              json.dumps({"files": files}, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          print("Updated data/manifest.json:", files)
+          EOF
+
+      - name: Commit manifest if changed
+        run: |
+          if git diff --quiet data/manifest.json; then
+            echo "manifest.json already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/manifest.json
+          git commit -m "Update data/manifest.json [skip ci]"
+          git push

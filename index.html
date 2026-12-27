@@ -2768,48 +2768,148 @@
       return null;
     }
 
+    function normalizeDataEntries(rawList) {
+      return (rawList || [])
+        .map(item => (typeof item === 'string' ? { name: item, mtime: '' } : { name: item && item.name, mtime: (item && item.mtime) || '' }))
+        .filter(item => item.name && /\.(csv|xlsx|xls)$/i.test(item.name) && !/^~\$/.test(item.name) && !item.name.startsWith('.'));
+    }
+
+    async function discoverDataFiles() {
+      // 1) Local PowerShell server live listing (picks up renamed/new files instantly)
+      try {
+        const res = await fetch('./api/data-files', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          const list = normalizeDataEntries(data && data.files);
+          if (list.length) return list;
+        }
+      } catch (_) { /* not running under server.ps1 */ }
+
+      // 2) Pre-generated manifest (fast, zero rate limit, works offline via PWA)
+      try {
+        const res = await fetch('./data/manifest.json', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          const list = normalizeDataEntries(Array.isArray(data) ? data : (data && data.files));
+          if (list.length) return list;
+        }
+      } catch (_) { /* manifest missing */ }
+
+      // 3) GitHub Contents API fallback when hosted on *.github.io
+      try {
+        const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+        if (m) {
+          const owner = m[1];
+          const repo = location.pathname.split('/').filter(Boolean)[0];
+          if (repo) {
+            const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/data`, { cache: 'no-store' });
+            if (res.ok) {
+              const items = await res.json();
+              const list = normalizeDataEntries(items.filter(x => x && x.type === 'file').map(x => x.name));
+              if (list.length) return list;
+            }
+          }
+        }
+      } catch (_) { /* ignore API errors/rate limits */ }
+
+      // 4) Classic fallback filenames (e.g. Python http.server without manifest)
+      return normalizeDataEntries([
+        'facility_details.xlsx',
+        'public_facility_details.xlsx',
+        'ABDM_Enabled_Facilities.csv',
+        'Scan and Share_details.csv',
+        'Scan and Share_details.xlsx',
+        'Health Records Linked_details.csv',
+        'Health Records Linked_details.xlsx'
+      ]);
+    }
+
+    function pickNewestEntry(entries) {
+      if (!entries.length) return null;
+      return entries.slice().sort((a, b) => {
+        if (a.mtime && b.mtime && a.mtime !== b.mtime) return b.mtime.localeCompare(a.mtime);
+        return b.name.localeCompare(a.name, undefined, { numeric: true, sensitivity: 'base' });
+      })[0];
+    }
+
+    function classifyDataFilename(name) {
+      const n = String(name || '').toLowerCase();
+      if (/\b(abdm|enabled|hmis)\b/.test(n) || n.includes('abdm') || n.includes('enabled') || n.includes('hmis')) return 'f2';
+      if (n.includes('scan') || n.includes('share') || /\bsns\b/.test(n)) return 'sns';
+      if (n.includes('health') || n.includes('record') || /\bhrl\b/.test(n) || n.includes('link')) return 'hrl';
+      if (n.includes('public')) return 'f1_public';
+      if (n.includes('private') || n.includes('facilit')) return 'f1_main';
+      return 'other';
+    }
+
+    async function fetchDataEntry(entry) {
+      if (!entry) return null;
+      try {
+        const res = await fetch('./data/' + encodeURIComponent(entry.name), { cache: 'no-store' });
+        if (res.ok) return { name: entry.name, buf: await res.arrayBuffer() };
+      } catch (_) { /* missing or unreachable */ }
+      return null;
+    }
+
     async function loadSavedDataFolder(silent = false) {
       try {
-        const [r1, r2, r1Pub, snsFile, hrlFile] = await Promise.all([
-          fetch('./data/facility_details.xlsx', { cache: 'no-store' }),
-          fetch('./data/ABDM_Enabled_Facilities.csv', { cache: 'no-store' }),
-          fetch('./data/public_facility_details.xlsx', { cache: 'no-store' }).catch(() => null),
-          fetchFirstExisting([
-            './data/Scan and Share_details.csv',
-            './data/Scan and Share_details.xlsx',
-            './data/scan_and_share.xlsx',
-            './data/scan_and_share.csv'
-          ]),
-          fetchFirstExisting([
-            './data/Health Records Linked_details.csv',
-            './data/Health Records Linked_details.xlsx',
-            './data/hrl_linked.xlsx',
-            './data/hrl_linked.csv'
-          ])
+        const entries = await discoverDataFiles();
+        const buckets = { f1_main: [], f1_public: [], f2: [], sns: [], hrl: [], other: [] };
+        for (const e of entries) buckets[classifyDataFilename(e.name)].push(e);
+
+        const f2Entry = pickNewestEntry(buckets.f2);
+        const snsEntry = pickNewestEntry(buckets.sns);
+        const hrlEntry = pickNewestEntry(buckets.hrl);
+        const f1MainEntries = buckets.f1_main.slice();
+        const f1PubEntries = buckets.f1_public.slice();
+
+        // Keep newest file for each facility group if multiple with same tag exist (while allowing both private + public)
+        const f1Selected = [];
+        if (f1MainEntries.length) f1Selected.push(pickNewestEntry(f1MainEntries));
+        if (f1PubEntries.length) f1Selected.push(pickNewestEntry(f1PubEntries));
+
+        const [f1LoadedRaw, f2Loaded, snsLoaded, hrlLoaded, otherLoadedRaw] = await Promise.all([
+          Promise.all(f1Selected.map(fetchDataEntry)),
+          fetchDataEntry(f2Entry),
+          fetchDataEntry(snsEntry),
+          fetchDataEntry(hrlEntry),
+          !f2Entry ? Promise.all(buckets.other.map(fetchDataEntry)) : Promise.resolve([])
         ]);
-        if (!r1.ok || !r2.ok) throw new Error('Saved data files not reachable');
-        const [b1, b2] = await Promise.all([r1.arrayBuffer(), r2.arrayBuffer()]);
-        f1Files = [{ name: 'facility_details.xlsx', rows: parseBuffer(b1, 'facility_details.xlsx') }];
-        if (r1Pub && r1Pub.ok) {
-          const bPub = await r1Pub.arrayBuffer();
-          f1Files.push({ name: 'public_facility_details.xlsx', rows: parseBuffer(bPub, 'public_facility_details.xlsx') });
+
+        let resolvedF2 = f2Loaded;
+        if (!resolvedF2 && otherLoadedRaw.length) {
+          for (const item of otherLoadedRaw) {
+            if (!item) continue;
+            const rows = parseBuffer(item.buf, item.name);
+            const cols = rows.length ? Object.keys(rows[0]).map(c => c.toLowerCase().trim()) : [];
+            if (cols.some(c => c.includes('service id') || c.includes('solution type') || c.includes('display name'))) {
+              resolvedF2 = { name: item.name, rows };
+              break;
+            }
+          }
         }
+
+        const f1Loaded = f1LoadedRaw.filter(Boolean);
+        if (!f1Loaded.length || !resolvedF2) throw new Error('Saved data files not reachable');
+
+        f1Files = f1Loaded.map(f => ({ name: f.name, rows: parseBuffer(f.buf, f.name) }));
         f1Data = f1Files.flatMap(f => f.rows);
         f1Names = f1Files.map(f => f.name);
-        f2Data = parseBuffer(b2, 'ABDM_Enabled_Facilities.csv');
-        f2Name = 'ABDM_Enabled_Facilities.csv';
+        f2Data = resolvedF2.rows || parseBuffer(resolvedF2.buf, resolvedF2.name);
+        f2Name = resolvedF2.name;
+
         const sub = f1Files.map(f => `${f.name} (${f.rows.length} rows)`).join(' + ');
         markZoneReady('file1', `${f1Files.length} file(s): ${f1Names.join(' + ')}`, sub);
         markZoneReady('file2', f2Name);
 
-        if (snsFile) {
-          snsRaw = parseBuffer(snsFile.buf, snsFile.name);
-          snsName = snsFile.name;
+        if (snsLoaded) {
+          snsRaw = parseBuffer(snsLoaded.buf, snsLoaded.name);
+          snsName = snsLoaded.name;
           markZoneReady('sns', snsName, `${snsRaw.length.toLocaleString('en-IN')} rows loaded`);
         }
-        if (hrlFile) {
-          hrlRaw = parseBuffer(hrlFile.buf, hrlFile.name);
-          hrlName = hrlFile.name;
+        if (hrlLoaded) {
+          hrlRaw = parseBuffer(hrlLoaded.buf, hrlLoaded.name);
+          hrlName = hrlLoaded.name;
           markZoneReady('hrl', hrlName, `${hrlRaw.length.toLocaleString('en-IN')} rows loaded`);
         }
 
