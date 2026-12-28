@@ -48,7 +48,7 @@
   function showPill() {
     if (sessionStorage.getItem(DISMISS_KEY) === '1' || document.getElementById('pwaInstallPill')) return;
     ensureStyles();
-    var showInstall = !IS_STANDALONE && (IS_MOBILE || Boolean(deferredPrompt));
+    var showInstall = !IS_STANDALONE;
     var pill = document.createElement('div');
     pill.id = 'pwaInstallPill';
     pill.innerHTML =
