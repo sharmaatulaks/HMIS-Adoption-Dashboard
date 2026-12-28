@@ -1506,6 +1506,434 @@
       .panel-card {
         box-shadow: none;
       }
+
+      .abdm-hero,
+      .p3-pill,
+      .cov-badge,
+      .p3-gbar-fill,
+      .p3-gauge-fill {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+
+    /* ─── PAGE 3: ABHA & ABDM OVERVIEW ─── */
+    .abdm-hero {
+      background: linear-gradient(135deg, #0b2c52 0%, #0f3c6e 58%, #0369a1 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 20px rgba(15, 60, 110, 0.16);
+    }
+
+    .abdm-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .abdm-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .abdm-hero h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .abdm-hero p {
+      margin: 0;
+      max-width: 780px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .abdm-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .p3-pillar {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .p3-pillar strong {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      margin-bottom: 3px;
+    }
+
+    .p3-pillar span {
+      display: block;
+      font-size: 11px;
+      line-height: 1.38;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .p3-eco-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .p3-eco-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-top: 3.5px solid var(--navy);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .p3-eco-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: #64748b;
+    }
+
+    .p3-eco-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .p3-eco-sub {
+      font-size: 11.5px;
+      color: #475569;
+    }
+
+    .p3-eco-link {
+      margin-top: 4px;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--blue);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      width: fit-content;
+    }
+
+    .p3-eco-link:hover {
+      text-decoration: underline;
+    }
+
+    .p3-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+    }
+
+    .p3-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .p3-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+
+    .p3-pill-warn {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .p3-pill-ok {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #86efac;
+    }
+
+    .cov-badge {
+      display: inline-block;
+      min-width: 58px;
+      text-align: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .cov-high { background: #d1fae5; color: #065f46; }
+    .cov-mid  { background: #fef3c7; color: #92400e; }
+    .cov-low  { background: #fee2e2; color: #991b1b; }
+    .cov-na   { background: #f1f5f9; color: #64748b; }
+
+    .p3-charts-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .p3-charts-grid { grid-template-columns: 1fr; }
+    }
+
+    .p3-chart-leg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 10px;
+    }
+
+    .p3-chart-leg span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .p3-chart-leg i {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .p3-dist-group {
+      margin-bottom: 14px;
+    }
+
+    .p3-dist-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .p3-dist-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .p3-gbar-row {
+      display: grid;
+      grid-template-columns: 68px 1fr 96px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 11.5px;
+    }
+
+    .p3-gbar-lbl {
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .p3-gbar-track {
+      height: 13px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .p3-gbar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .p3-gbar-num {
+      text-align: right;
+      font-weight: 700;
+      color: #1e293b;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .p3-gauge-item {
+      margin-bottom: 16px;
+    }
+
+    .p3-gauge-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .p3-gauge-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+    }
+
+    .p3-gauge-head strong { color: var(--navy); }
+    .p3-gauge-track {
+      height: 18px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .p3-gauge-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .p3-gauge-sub {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .p3-gauge-primary {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .p3-gauge-primary .p3-gauge-head {
+      font-size: 13px;
+      font-weight: 700;
+      color: #065f46;
+    }
+
+    .p3-gauge-primary .p3-gauge-head strong {
+      font-size: 18px;
+      color: #047857;
+    }
+
+    .p3-gauge-primary .p3-gauge-track {
+      height: 22px;
+      background: #d1fae5;
+    }
+
+    .p3-gauge-ref {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+
+    .p3-editor-card {
+      border: 1.5px solid #93c5fd;
+      background: #f8fbff;
+    }
+
+    .p3-editor-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 8px;
+    }
+
+    .p3-editor-grid th {
+      text-align: left;
+      padding: 7px 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #475569;
+      border-bottom: 1.5px solid #cbd5e1;
+      background: #eff6ff;
+    }
+
+    .p3-editor-grid td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .p3-num-input {
+      width: 100%;
+      min-width: 110px;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0f172a;
+      background: #fff;
+    }
+
+    .p3-month-input {
+      min-width: 135px;
+    }
+
+    /* Page 3 tables inherit exact .dtable lines, font & styling from Pages 1–2, with best-fit wrapped headers & middle alignment */
+    #page3Wrap .dtable thead th,
+    #page3Wrap .dtable tbody td {
+      vertical-align: middle;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      padding: 8px 9px;
+    }
+
+    #page3Wrap .dtable thead th {
+      white-space: normal;
+      line-height: 1.25;
+    }
+
+    #page3Wrap .dtable thead th.row-th,
+    #page3Wrap .dtable tbody td.row-label {
+      text-align: left;
+    }
+
+    #page3Wrap .p3-district-dtable {
+      table-layout: fixed;
+      min-width: 820px;
+    }
+
+    #page3Wrap .p3-district-dtable th:first-child,
+    #page3Wrap .p3-district-dtable td:first-child {
+      width: 17%;
+    }
+
+    #page3Wrap .p3-district-dtable td {
+      white-space: nowrap;
     }
 
     /* AKS Personal Creator Monogram Badge */
@@ -1727,6 +2155,10 @@
             <i class="fa-solid fa-qrcode"></i>
             <span>Page 2: Scan &amp; Share &amp; HRL</span>
           </button>
+          <button id="navPage3" type="button" class="page-tab-btn" onclick="switchPage(3)">
+            <i class="fa-solid fa-id-card-clip"></i>
+            <span>Page 3: ABHA &amp; ABDM Overview</span>
+          </button>
           <a href="https://iecabdmdnhdd.netlify.app/" target="_blank" rel="noopener noreferrer"
             class="page-tab-btn page-ext-link" title="Open IEC Display Board in a new tab">
             <i class="fa-solid fa-tv"></i>
@@ -1812,6 +2244,8 @@
         <input type="file" id="f2" class="hidden" accept=".csv,.xlsx,.xls" onchange="pickFile(event,'file2',false)">
         <input type="file" id="f3" class="hidden" accept=".csv,.xlsx,.xls" onchange="pickFile(event,'sns',false)">
         <input type="file" id="f4" class="hidden" accept=".csv,.xlsx,.xls" onchange="pickFile(event,'hrl',false)">
+        <input type="file" id="f5" class="hidden" accept=".csv,.xlsx,.xls" onchange="pickFile(event,'abha',false)">
+        <input type="file" id="f6" class="hidden" accept=".csv,.xlsx,.xls" onchange="pickFile(event,'abha_demo',false)">
 
         <!-- Two Upload Boxes Beside Each Other -->
         <div class="upload-grid">
@@ -1911,6 +2345,51 @@
               </div>
               <button id="clearHrlBtn" type="button" onclick="event.stopPropagation(); clearActivityFile('hrl')"
                 class="btn btn-danger-soft hidden" title="Clear HRL file"
+                style="padding:4px 8px; font-size:11px; flex-shrink:0;">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page 3 ABHA Coverage Upload Boxes (Admin Only) -->
+        <div class="upload-subdivider">
+          <i class="fa-solid fa-id-card-clip" style="color:var(--blue);"></i>
+          <span>Page 3 ABHA ID Coverage &amp; Monthly Demographics (.csv / .xlsx)</span>
+        </div>
+        <div class="upload-grid" style="margin-bottom: 14px;">
+          <div>
+            <label class="field-label">
+              <i class="fa-solid fa-id-card" style="color:#0369a1;"></i> File 5 — ABHA ID Cumulative Sheet (District-wise .csv / .xlsx)
+            </label>
+            <div id="zone5" class="upload-zone" onclick="document.getElementById('f5').click()"
+              ondragover="drgOver(event,'zone5')" ondragleave="drgLeave('zone5')" ondrop="drgDrop(event,'abha')">
+              <i id="z5ico" class="fa-solid fa-id-card upload-zone-icon" style="color:#0369a1;"></i>
+              <div class="upload-zone-text" style="flex:1;">
+                <p id="z5txt" class="upload-zone-main">Click or drag &amp; drop ABHA District sheet</p>
+                <p id="z5sub" class="upload-zone-sub">Filename with "abha" auto-loads from data/ folder</p>
+              </div>
+              <button id="clearAbhaBtn" type="button" onclick="event.stopPropagation(); clearAbhaFile('abha')"
+                class="btn btn-danger-soft hidden" title="Clear ABHA file"
+                style="padding:4px 8px; font-size:11px; flex-shrink:0;">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label">
+              <i class="fa-solid fa-people-group" style="color:#7c3aed;"></i> File 6 — Population &amp; Aadhaar Baseline (.csv / .xlsx)
+            </label>
+            <div id="zone6" class="upload-zone" onclick="document.getElementById('f6').click()"
+              ondragover="drgOver(event,'zone6')" ondragleave="drgLeave('zone6')" ondrop="drgDrop(event,'abha_demo')">
+              <i id="z6ico" class="fa-solid fa-people-group upload-zone-icon" style="color:#7c3aed;"></i>
+              <div class="upload-zone-text" style="flex:1;">
+                <p id="z6txt" class="upload-zone-main">Click or drag &amp; drop Population &amp; Aadhaar sheet</p>
+                <p id="z6sub" class="upload-zone-sub">abha_demographics.csv (auto-loads from data/ folder)</p>
+              </div>
+              <button id="clearAbhaDemoBtn" type="button" onclick="event.stopPropagation(); clearAbhaFile('abha_demo')"
+                class="btn btn-danger-soft hidden" title="Clear Demographics file"
                 style="padding:4px 8px; font-size:11px; flex-shrink:0;">
                 <i class="fa-solid fa-xmark"></i>
               </button>
@@ -2464,6 +2943,264 @@
 
       </div><!-- /#page2Wrap -->
 
+      <!-- ══════════════════════════════════════════════════════ PAGE 3: ABHA & ABDM OVERVIEW -->
+      <div id="page3Wrap" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+
+        <!-- ABDM Programme Overview Hero Banner -->
+        <section class="abdm-hero">
+          <div class="abdm-hero-top">
+            <div>
+              <span class="abdm-hero-badge">
+                <i class="fa-solid fa-shield-heart"></i> Ayushman Bharat Digital Mission (ABDM)
+              </span>
+              <h2>U.T. Digital Health Ecosystem &amp; ABHA ID Coverage</h2>
+              <p>
+                The <strong>Ayushman Bharat Digital Mission (ABDM)</strong> is building a unified, citizen-centric digital health infrastructure across the <strong>U.T. of Dadra and Nagar Haveli and Daman &amp; Diu</strong>. It connects residents, verified health facilities, healthcare professionals, and digital health records seamlessly through open, interoperable standards.
+              </p>
+            </div>
+          </div>
+          <div class="abdm-pillars">
+            <div class="p3-pillar">
+              <strong><i class="fa-solid fa-id-card"></i> ABHA ID</strong>
+              <span>Unique 14-digit digital health ID linking citizen medical records securely across providers.</span>
+            </div>
+            <div class="p3-pillar">
+              <strong><i class="fa-solid fa-hospital"></i> HFR Registry</strong>
+              <span>Verified national directory of public &amp; private hospitals, clinics, labs, and pharmacies.</span>
+            </div>
+            <div class="p3-pillar">
+              <strong><i class="fa-solid fa-user-doctor"></i> HPR Registry</strong>
+              <span>Verified directory of doctors, nurses, and allied health professionals practicing in the U.T.</span>
+            </div>
+            <div class="p3-pillar">
+              <strong><i class="fa-solid fa-qrcode"></i> Scan &amp; Share</strong>
+              <span>QR-based paperless OPD registration cutting waiting queues at public &amp; private facilities.</span>
+            </div>
+            <div class="p3-pillar">
+              <strong><i class="fa-solid fa-link"></i> Health Records Linked</strong>
+              <span>Consent-based digital linking of prescriptions, lab reports, and discharge summaries.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live Cross-Page U.T. ABDM Status Scorecard -->
+        <section class="p3-eco-grid">
+          <div class="p3-eco-card" style="border-top-color:#1d4ed8;">
+            <span class="p3-eco-lbl">HFR / HMIS Onboarding</span>
+            <strong id="p3EcoHmisVal" class="p3-eco-val">—</strong>
+            <span id="p3EcoHmisSub" class="p3-eco-sub">Approved facilities ABDM-enabled</span>
+            <button type="button" class="p3-eco-link no-print" onclick="switchPage(1)">Open Page 1 Details →</button>
+          </div>
+          <div class="p3-eco-card" style="border-top-color:#0284c7;">
+            <span class="p3-eco-lbl">Scan &amp; Share (All-Time)</span>
+            <strong id="p3EcoSnsVal" class="p3-eco-val" style="color:#0369a1;">—</strong>
+            <span id="p3EcoSnsSub" class="p3-eco-sub">OPD tokens issued across facilities</span>
+            <button type="button" class="p3-eco-link no-print" onclick="switchPage(2)">Open Page 2 Details →</button>
+          </div>
+          <div class="p3-eco-card" style="border-top-color:#059669;">
+            <span class="p3-eco-lbl">Health Records Linked (All-Time)</span>
+            <strong id="p3EcoHrlVal" class="p3-eco-val" style="color:#047857;">—</strong>
+            <span id="p3EcoHrlSub" class="p3-eco-sub">Digital health records linked</span>
+            <button type="button" class="p3-eco-link no-print" onclick="switchPage(2)">Open Page 2 Details →</button>
+          </div>
+          <div class="p3-eco-card" style="border-top-color:#7c3aed;">
+            <span class="p3-eco-lbl">ABHA ID Generation</span>
+            <strong id="p3EcoAbhaVal" class="p3-eco-val" style="color:#6d28d9;">—</strong>
+            <span id="p3EcoAbhaSub" class="p3-eco-sub">Cumulative across 3 districts</span>
+            <span style="font-size:11px; color:#64748b; margin-top:4px; font-weight:600;">Tracked below ↓</span>
+          </div>
+        </section>
+
+        <!-- Data Freshness & Action Bar -->
+        <div class="panel-card p3-meta-bar no-print">
+          <div class="p3-meta-tags">
+            <span id="p3AbhaFilePill" class="p3-pill p3-pill-warn">
+              <i class="fa-solid fa-file-circle-question"></i> ABHA Sheet: Not loaded yet
+            </span>
+            <span id="p3DemoFilePill" class="p3-pill">
+              <i class="fa-solid fa-people-group"></i> Baseline: data/abha_demographics.csv
+            </span>
+            <span id="p3DemoMonthTag" style="font-size:11.5px; color:#64748b; font-weight:600;"></span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button id="p3AdminEditBtn" type="button" class="btn btn-outline hidden" onclick="toggleP3AdminEditor()">
+              <i class="fa-solid fa-pen-to-square" style="color:#7c3aed;"></i> Update Pop / Aadhaar
+            </button>
+            <button type="button" class="btn btn-outline" onclick="exportAbhaCSV()">
+              <i class="fa-solid fa-file-csv" style="color:#059669;"></i> Export ABHA CSV
+            </button>
+            <button type="button" class="btn btn-primary" onclick="window.print()">
+              <i class="fa-solid fa-print"></i> Print / PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin-Only Monthly Baseline Quick-Editor -->
+        <div id="p3AdminEditor" class="panel-card p3-editor-card hidden no-print" style="padding:14px 16px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div>
+              <h3 style="margin:0; font-size:14px; font-weight:800; color:var(--navy);">
+                <i class="fa-solid fa-calendar-check" style="color:#7c3aed; margin-right:5px;"></i>
+                Monthly Update — Population &amp; Aadhaar Issued (Admin Only)
+              </h3>
+              <p style="margin:3px 0 0; font-size:11.5px; color:#475569;">
+                Preview changes in this browser immediately, then click <strong>Download CSV</strong> and replace <code>data/abha_demographics.csv</code> on GitHub so all viewers see the updated figures.
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:11px;" onclick="toggleP3AdminEditor(false)">
+              <i class="fa-solid fa-xmark"></i> Close
+            </button>
+          </div>
+          <div class="table-scroll sticky-col" style="margin-top:8px;">
+            <table class="dtable">
+              <thead>
+                <tr>
+                  <th class="row-th">District</th>
+                  <th>Population</th>
+                  <th>Aadhaar Issued</th>
+                  <th>As-Of Month</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="p3EditorTbody"></tbody>
+            </table>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="btn btn-primary" onclick="saveP3DemoBrowser()">
+              <i class="fa-solid fa-check"></i> Apply to View (This Browser)
+            </button>
+            <button type="button" class="btn btn-success" onclick="downloadAbhaDemoCSV()">
+              <i class="fa-solid fa-download"></i> Download abha_demographics.csv (for data/)
+            </button>
+            <button type="button" class="btn btn-outline" onclick="resetP3DemoOverride()">
+              <i class="fa-solid fa-rotate-left"></i> Reset to data/ File
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Executive ABHA Coverage KPI Cards -->
+        <section class="kpi-grid">
+          <div class="kpi-card kpi-blue">
+            <div>
+              <p class="kpi-label">Total U.T. Population</p>
+              <p id="p3KpiPop" class="kpi-value" style="color:#0f172a;">—</p>
+              <p id="p3KpiPopSub" class="kpi-sub">Update via monthly sheet</p>
+            </div>
+            <div class="kpi-icon kpi-icon-blue"><i class="fa-solid fa-users"></i></div>
+          </div>
+
+          <div class="kpi-card kpi-amber">
+            <div>
+              <p class="kpi-label">Aadhaar Issued (U.T.)</p>
+              <p id="p3KpiAadhaar" class="kpi-value" style="color:#b45309;">—</p>
+              <p id="p3KpiAadhaarSub" class="kpi-sub">% of Population: —</p>
+            </div>
+            <div class="kpi-icon kpi-icon-amber"><i class="fa-solid fa-fingerprint"></i></div>
+          </div>
+
+          <div class="kpi-card kpi-green">
+            <div>
+              <p class="kpi-label">ABHA IDs Generated</p>
+              <p id="p3KpiAbha" class="kpi-value" style="color:#047857;">—</p>
+              <p id="p3KpiAbhaPopSub" class="kpi-sub">vs Population: —</p>
+            </div>
+            <div class="kpi-icon kpi-icon-green"><i class="fa-solid fa-id-card-clip"></i></div>
+          </div>
+
+          <div class="kpi-card kpi-blue">
+            <div>
+              <p class="kpi-label">ABHA vs Aadhaar %</p>
+              <p id="p3KpiAbhaAadhaar" class="kpi-value" style="color:#0f3c6e;">—</p>
+              <p id="p3KpiAbhaGapSub" class="kpi-sub">Remaining Gap: —</p>
+            </div>
+            <div class="kpi-icon kpi-icon-blue"><i class="fa-solid fa-chart-simple"></i></div>
+          </div>
+        </section>
+
+        <!-- District-wise ABHA vs Population & Aadhaar Table -->
+        <section class="panel-card" style="padding:18px 20px;">
+          <div class="pane-header">
+            <div>
+              <h3 class="pane-title">District-wise ABHA ID Generation vs. Population &amp; Aadhaar Issued</h3>
+              <p class="pane-sub">
+                Cumulative district-wise ABHA counts benchmarked against the U.T. monthly Population &amp; Aadhaar baseline &bull;
+                <span class="cov-badge cov-high" style="min-width:0;padding:1px 6px;font-size:10.5px;">≥80%</span>
+                <span class="cov-badge cov-mid" style="min-width:0;padding:1px 6px;font-size:10.5px;">50–79%</span>
+                <span class="cov-badge cov-low" style="min-width:0;padding:1px 6px;font-size:10.5px;">&lt;50%</span>
+              </p>
+            </div>
+            <button type="button" onclick="exportAbhaCSV()" class="btn btn-success no-print">
+              <i class="fa-solid fa-download"></i> Export ABHA CSV
+            </button>
+          </div>
+
+          <div id="p3EmptyHint" class="session-note" style="margin-bottom:12px;">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>To populate live numbers, add your cumulative district-wise ABHA <code>.csv</code> / <code>.xlsx</code> sheet (filename containing <code>abha</code>) and update <code>data/abha_demographics.csv</code> — or sign in as Admin to upload/edit live in this session.</span>
+          </div>
+
+          <div class="table-scroll sticky-col">
+            <table class="dtable p3-district-dtable">
+              <thead>
+                <tr>
+                  <th class="row-th">District</th>
+                  <th>DDD-PHMP<br>Population</th>
+                  <th>Aadhaar Issued<br>by UT</th>
+                  <th class="th-amber">Aadhaar %<br>of Pop</th>
+                  <th class="th-green">ABHA IDs<br>Generated</th>
+                  <th class="th-green">ABHA %<br>of Pop</th>
+                  <th class="th-amber">ABHA %<br>of Aadhaar</th>
+                  <th>Gap / Surplus<br>vs Pop</th>
+                  <th>Gap / Surplus<br>vs Aadhaar</th>
+                </tr>
+              </thead>
+              <tbody id="p3DistrictTbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Visual Comparison Charts Row (Pure CSS / CDN-Safe / Print-Crisp) -->
+        <section class="p3-charts-grid">
+          <div class="panel-card" style="padding:16px 18px;">
+            <h3 style="margin:0 0 8px; font-size:14.5px; font-weight:800; color:var(--navy);">
+              <i class="fa-solid fa-chart-column" style="color:var(--blue); margin-right:6px;"></i>
+              District Comparison: Population vs. Aadhaar vs. ABHA
+            </h3>
+            <div class="p3-chart-leg">
+              <span><i style="background:#64748b;"></i> Population</span>
+              <span><i style="background:#0284c7;"></i> Aadhaar Issued</span>
+              <span><i style="background:#059669;"></i> ABHA Generated</span>
+            </div>
+            <div id="p3GroupedBars"></div>
+          </div>
+
+          <div class="panel-card" style="padding:16px 18px;">
+            <h3 style="margin:0 0 12px; font-size:14.5px; font-weight:800; color:var(--navy);">
+              <i class="fa-solid fa-gauge-high" style="color:#059669; margin-right:6px;"></i>
+              ABHA Saturation (vs Aadhaar Issued)
+            </h3>
+            <div id="p3Gauges"></div>
+          </div>
+        </section>
+
+        <!-- Optional Extra Columns Breakdown (auto-shown if uploaded ABHA sheet includes Male/Female/KYC/etc.) -->
+        <section id="p3ExtraCard" class="panel-card hidden" style="padding:18px 20px;">
+          <div class="pane-header">
+            <div>
+              <h3 class="pane-title">Additional Breakdown from ABHA Sheet</h3>
+              <p class="pane-sub">Extra numeric columns detected in the uploaded cumulative ABHA file</p>
+            </div>
+          </div>
+          <div class="table-scroll sticky-col">
+            <table class="dtable">
+              <thead id="p3ExtraThead"></thead>
+              <tbody id="p3ExtraTbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </div><!-- /#page3Wrap -->
+
     </div>
   </main>
 
@@ -2617,6 +3354,15 @@
     let p2SlcAct = new Set(), p2SlcType = new Set(), p2SlcDist = new Set();
     let p2FacStats = [];
 
+    // Page 3 State (ABHA ID Coverage & Monthly Population/Aadhaar Baseline)
+    const ABHA_DEMO_STORE_KEY = 'abdm_hmis_abha_demo_v1';
+    let abhaRaw = null, abhaName = '';
+    let abhaDemoFileName = '';
+    let abhaDemoFileData = null; // { [DIST]: { pop, aadhaar, month, notes } }
+    let abhaUsingOverride = false;
+    let abhaParsed = { byDist: {}, extraCols: [], extraByDist: {}, asOfDate: '' };
+    let p3EditorOpen = false;
+
     function getActiveMasterList() {
       if (ownershipFilter === 'Private') return masterList.filter(r => r.ownership === 'Private');
       if (ownershipFilter === 'Public') return masterList.filter(r => r.ownership === 'Public');
@@ -2643,7 +3389,7 @@
     function drgLeave(z) { document.getElementById(z).classList.remove('drag-over'); }
     function drgDrop(e, k) {
       e.preventDefault();
-      const zMap = { file1: 'zone1', file2: 'zone2', sns: 'zone3', hrl: 'zone4' };
+      const zMap = { file1: 'zone1', file2: 'zone2', sns: 'zone3', hrl: 'zone4', abha: 'zone5', abha_demo: 'zone6' };
       document.getElementById(zMap[k] || 'zone2').classList.remove('drag-over');
       if (e.dataTransfer.files.length) {
         const append = k === 'file1' && f1Files.length > 0;
@@ -2710,7 +3456,9 @@
         file1: { zi: 'z1ico', zt: 'z1txt', zn: 'zone1', zs: 'z1sub', act: 'f1ExtraActions' },
         file2: { zi: 'z2ico', zt: 'z2txt', zn: 'zone2' },
         sns: { zi: 'z3ico', zt: 'z3txt', zn: 'zone3', zs: 'z3sub', act: 'clearSnsBtn' },
-        hrl: { zi: 'z4ico', zt: 'z4txt', zn: 'zone4', zs: 'z4sub', act: 'clearHrlBtn' }
+        hrl: { zi: 'z4ico', zt: 'z4txt', zn: 'zone4', zs: 'z4sub', act: 'clearHrlBtn' },
+        abha: { zi: 'z5ico', zt: 'z5txt', zn: 'zone5', zs: 'z5sub', act: 'clearAbhaBtn' },
+        abha_demo: { zi: 'z6ico', zt: 'z6txt', zn: 'zone6', zs: 'z6sub', act: 'clearAbhaDemoBtn' }
       }[k];
       if (!cfg) return;
       document.getElementById(cfg.zt).textContent = '✅ ' + displayLabel;
@@ -2754,6 +3502,27 @@
           rebuildActivityIndex();
           renderP2Dashboard();
         }
+        renderP3Dashboard();
+      } else if (k === 'abha') {
+        const file = files[0];
+        const buf = await file.arrayBuffer();
+        abhaRaw = parseBuffer(buf, file.name);
+        abhaName = file.name;
+        abhaParsed = parseAbhaRows(abhaRaw);
+        markZoneReady('abha', file.name, `${abhaRaw.length.toLocaleString('en-IN')} rows loaded`);
+        updateLoadedSummary();
+        renderP3Dashboard();
+      } else if (k === 'abha_demo') {
+        const file = files[0];
+        const buf = await file.arrayBuffer();
+        const rows = parseBuffer(buf, file.name);
+        abhaDemoFileData = parseAbhaDemoRows(rows);
+        abhaDemoFileName = file.name;
+        abhaUsingOverride = false;
+        localStorage.removeItem(ABHA_DEMO_STORE_KEY);
+        markZoneReady('abha_demo', file.name, `${rows.length.toLocaleString('en-IN')} rows loaded`);
+        updateLoadedSummary();
+        renderP3Dashboard();
       }
       document.getElementById('processBtn').disabled = !(f1Data && f1Data.length && f2Data);
     }
@@ -2820,7 +3589,9 @@
         'Scan and Share_details.csv',
         'Scan and Share_details.xlsx',
         'Health Records Linked_details.csv',
-        'Health Records Linked_details.xlsx'
+        'Health Records Linked_details.xlsx',
+        'abha_demographics.csv',
+        'abha_demographics.xlsx'
       ]);
     }
 
@@ -2834,6 +3605,8 @@
 
     function classifyDataFilename(name) {
       const n = String(name || '').toLowerCase();
+      if (n.includes('demograph') || n.includes('population') || n.includes('aadhaar') || n.includes('aadhar')) return 'abha_demo';
+      if (n.includes('abha')) return 'abha';
       if (/\b(abdm|enabled|hmis)\b/.test(n) || n.includes('abdm') || n.includes('enabled') || n.includes('hmis')) return 'f2';
       if (n.includes('scan') || n.includes('share') || /\bsns\b/.test(n)) return 'sns';
       if (n.includes('health') || n.includes('record') || /\bhrl\b/.test(n) || n.includes('link')) return 'hrl';
@@ -2854,12 +3627,14 @@
     async function loadSavedDataFolder(silent = false) {
       try {
         const entries = await discoverDataFiles();
-        const buckets = { f1_main: [], f1_public: [], f2: [], sns: [], hrl: [], other: [] };
+        const buckets = { f1_main: [], f1_public: [], f2: [], sns: [], hrl: [], abha: [], abha_demo: [], other: [] };
         for (const e of entries) buckets[classifyDataFilename(e.name)].push(e);
 
         const f2Entry = pickNewestEntry(buckets.f2);
         const snsEntry = pickNewestEntry(buckets.sns);
         const hrlEntry = pickNewestEntry(buckets.hrl);
+        const abhaEntry = pickNewestEntry(buckets.abha);
+        const abhaDemoEntry = pickNewestEntry(buckets.abha_demo);
         const f1MainEntries = buckets.f1_main.slice();
         const f1PubEntries = buckets.f1_public.slice();
 
@@ -2868,11 +3643,13 @@
         if (f1MainEntries.length) f1Selected.push(pickNewestEntry(f1MainEntries));
         if (f1PubEntries.length) f1Selected.push(pickNewestEntry(f1PubEntries));
 
-        const [f1LoadedRaw, f2Loaded, snsLoaded, hrlLoaded, otherLoadedRaw] = await Promise.all([
+        const [f1LoadedRaw, f2Loaded, snsLoaded, hrlLoaded, abhaLoaded, abhaDemoLoaded, otherLoadedRaw] = await Promise.all([
           Promise.all(f1Selected.map(fetchDataEntry)),
           fetchDataEntry(f2Entry),
           fetchDataEntry(snsEntry),
           fetchDataEntry(hrlEntry),
+          fetchDataEntry(abhaEntry),
+          fetchDataEntry(abhaDemoEntry),
           !f2Entry ? Promise.all(buckets.other.map(fetchDataEntry)) : Promise.resolve([])
         ]);
 
@@ -2911,6 +3688,18 @@
           hrlRaw = parseBuffer(hrlLoaded.buf, hrlLoaded.name);
           hrlName = hrlLoaded.name;
           markZoneReady('hrl', hrlName, `${hrlRaw.length.toLocaleString('en-IN')} rows loaded`);
+        }
+        if (abhaLoaded) {
+          abhaRaw = parseBuffer(abhaLoaded.buf, abhaLoaded.name);
+          abhaName = abhaLoaded.name;
+          abhaParsed = parseAbhaRows(abhaRaw);
+          markZoneReady('abha', abhaName, `${abhaRaw.length.toLocaleString('en-IN')} rows loaded`);
+        }
+        if (abhaDemoLoaded) {
+          const demoRows = parseBuffer(abhaDemoLoaded.buf, abhaDemoLoaded.name);
+          abhaDemoFileData = parseAbhaDemoRows(demoRows);
+          abhaDemoFileName = abhaDemoLoaded.name;
+          markZoneReady('abha_demo', abhaDemoFileName, `${demoRows.length.toLocaleString('en-IN')} rows loaded`);
         }
 
         document.getElementById('processBtn').disabled = false;
@@ -3117,10 +3906,17 @@
       const pageBar = document.getElementById('pageSwitcherBar');
       const p2AdminBtn = document.getElementById('p2AdminUploadBtn');
       const p2GuestBtn = document.getElementById('p2GuestLoginBtn');
+      const p3AdminEditBtn = document.getElementById('p3AdminEditBtn');
+      const p3AdminEditor = document.getElementById('p3AdminEditor');
 
       if (pageBar) pageBar.classList.toggle('hidden', !(hasData || isAdminLoggedIn));
       if (p2AdminBtn) p2AdminBtn.classList.toggle('hidden', !isAdminLoggedIn);
       if (p2GuestBtn) p2GuestBtn.classList.toggle('hidden', isAdminLoggedIn);
+      if (p3AdminEditBtn) p3AdminEditBtn.classList.toggle('hidden', !isAdminLoggedIn);
+      if (p3AdminEditor && !isAdminLoggedIn) {
+        p3EditorOpen = false;
+        p3AdminEditor.classList.add('hidden');
+      }
 
       if (isAdminLoggedIn) {
         loginBtn.classList.add('hidden');
@@ -3286,6 +4082,7 @@
       renderAllDashboard();
       rebuildActivityIndex();
       renderP2Dashboard();
+      renderP3Dashboard();
 
       document.getElementById('ownershipBar').classList.remove('hidden');
       document.getElementById('kpiSection').classList.remove('hidden');
@@ -3297,6 +4094,8 @@
       if (f1Names.length && f2Name) parts.push(`${f1Names.join(' + ')} & ${f2Name}`);
       if (snsName) parts.push(`S&S: ${snsName}`);
       if (hrlName) parts.push(`HRL: ${hrlName}`);
+      if (abhaName) parts.push(`ABHA: ${abhaName}`);
+      if (abhaDemoFileName) parts.push(`Demographics: ${abhaDemoFileName}`);
       document.getElementById('loadedFilesSummary').textContent = parts.join(' | ') || 'Loaded';
     }
 
@@ -3695,6 +4494,7 @@
     // =====================================================================
     function exportFullCSV() {
       if (currentPage === 2) return exportP2FacListCSV(true);
+      if (currentPage === 3) return exportAbhaCSV();
       const list = getActiveMasterList();
       if (!list.length) return alert('Process files first.');
       dl(list.map(r => ({
@@ -3780,13 +4580,30 @@
     // =====================================================================
     // PAGE 2: SCAN & SHARE + HRL LOGIC
     // =====================================================================
-    function switchPage(pageNum) {
-      currentPage = pageNum;
-      document.getElementById('page1Wrap').classList.toggle('hidden', pageNum !== 1);
-      document.getElementById('page2Wrap').classList.toggle('hidden', pageNum !== 2);
-      document.getElementById('navPage1').classList.toggle('active', pageNum === 1);
-      document.getElementById('navPage2').classList.toggle('active', pageNum === 2);
-      if (pageNum === 2) renderP2Dashboard();
+    const ACTIVE_PAGE_KEY = 'abdm_hmis_active_page';
+    function getSavedPageNum() {
+      const m = (location.hash || '').match(/^#page([123])$/i);
+      if (m) return Number(m[1]);
+      const saved = Number(sessionStorage.getItem(ACTIVE_PAGE_KEY));
+      return (saved === 1 || saved === 2 || saved === 3) ? saved : 1;
+    }
+
+    function switchPage(pageNum, updateUrl = true) {
+      const p = (pageNum === 2 || pageNum === 3) ? pageNum : 1;
+      currentPage = p;
+      sessionStorage.setItem(ACTIVE_PAGE_KEY, String(p));
+      if (updateUrl && history && history.replaceState) {
+        const hash = `#page${p}`;
+        if (location.hash !== hash) history.replaceState(null, '', hash);
+      }
+      document.getElementById('page1Wrap').classList.toggle('hidden', p !== 1);
+      document.getElementById('page2Wrap').classList.toggle('hidden', p !== 2);
+      document.getElementById('page3Wrap').classList.toggle('hidden', p !== 3);
+      document.getElementById('navPage1').classList.toggle('active', p === 1);
+      document.getElementById('navPage2').classList.toggle('active', p === 2);
+      document.getElementById('navPage3').classList.toggle('active', p === 3);
+      if (p === 2) renderP2Dashboard();
+      if (p === 3) renderP3Dashboard();
     }
 
     function switchP2Tab(id, btn) {
@@ -4255,6 +5072,454 @@
     }
 
     // =====================================================================
+    // PAGE 3: ABHA ID COVERAGE & ABDM U.T. OVERVIEW
+    // =====================================================================
+    function normAbhaDistrict(raw) {
+      const s = String(raw || '').toUpperCase().replace(/[^A-Z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!s) return '';
+      if (s.includes('DADRA') || s.includes('HAVELI') || s.includes('SILVASSA') || /\bDNH\b/.test(s)) return 'DADRA AND NAGAR HAVELI';
+      if (s.includes('DAMAN')) return 'DAMAN';
+      if (s.includes('DIU')) return 'DIU';
+      return '';
+    }
+
+    function parseAbhaNum(val) {
+      if (val === null || val === undefined || val === '') return 0;
+      const n = Number(String(val).replace(/,/g, '').replace(/\s+/g, '').replace(/%$/, ''));
+      return Number.isFinite(n) && n >= 0 ? Math.round(n) : 0;
+    }
+
+    function parseAbhaRows(rows) {
+      const out = { byDist: {}, extraCols: [], extraByDist: {}, asOfDate: '' };
+      if (!rows || !rows.length) return out;
+      const cols = Object.keys(rows[0] || {});
+      const distCol = cols.find(c => /district|dist\b|taluka|region/i.test(c)) || cols[0];
+      const dateCol = cols.find(c => /date|as.?of|updated|month/i.test(c));
+      const abhaCol = cols.find(c => /abha|health.?id|ndhm/i.test(c) && /total|count|created|generated|issued|number|no\b|^abha$/i.test(c.trim()))
+        || cols.find(c => /total|count|created|generated|issued/i.test(c) && c !== distCol)
+        || cols.find(c => c !== distCol && c !== dateCol && !/state|ut\b|sr\b|s\.?no|population|aadhaa?r/i.test(c));
+
+      const skipRe = /state|ut\b|sr\.?\s*no|serial|district|dist\b|date|as.?of|month|updated|note|remark|population|aadhaa?r|pct|percent|%/i;
+      const extraCols = cols.filter(c => {
+        if (c === distCol || c === abhaCol || c === dateCol || skipRe.test(c)) return false;
+        return rows.some(r => String(r[c] ?? '').replace(/,/g, '').trim() !== '' && Number.isFinite(Number(String(r[c]).replace(/,/g, '').trim())));
+      }).slice(0, 6);
+      out.extraCols = extraCols;
+
+      rows.forEach(r => {
+        const d = normAbhaDistrict(r[distCol]);
+        if (!d) return;
+        const val = abhaCol ? parseAbhaNum(r[abhaCol]) : 0;
+        // Cumulative district-wise: if duplicate row exists, keep the larger cumulative figure
+        out.byDist[d] = Math.max(out.byDist[d] || 0, val);
+        if (extraCols.length) {
+          if (!out.extraByDist[d]) out.extraByDist[d] = {};
+          extraCols.forEach(c => {
+            const ev = parseAbhaNum(r[c]);
+            out.extraByDist[d][c] = Math.max(out.extraByDist[d][c] || 0, ev);
+          });
+        }
+        if (dateCol && r[dateCol]) {
+          const ds = String(r[dateCol]).trim();
+          if (ds > out.asOfDate) out.asOfDate = ds;
+        }
+      });
+      return out;
+    }
+
+    function parseAbhaDemoRows(rows) {
+      const map = {};
+      DISTRICTS.forEach(d => { map[d] = { pop: 0, aadhaar: 0, month: '', notes: '' }; });
+      if (!rows || !rows.length) return map;
+      const cols = Object.keys(rows[0] || {});
+      const distCol = cols.find(c => /district|dist\b/i.test(c)) || cols[0];
+      const popCol = cols.find(c => /pop/i.test(c));
+      const aadCol = cols.find(c => /aadhaa?r|uid/i.test(c));
+      const monCol = cols.find(c => /month|as.?of|date|updated/i.test(c));
+      const noteCol = cols.find(c => /note|remark/i.test(c));
+
+      rows.forEach(r => {
+        const d = normAbhaDistrict(r[distCol]);
+        if (!d) return;
+        map[d] = {
+          pop: popCol ? parseAbhaNum(r[popCol]) : 0,
+          aadhaar: aadCol ? parseAbhaNum(r[aadCol]) : 0,
+          month: monCol ? String(r[monCol] || '').trim() : '',
+          notes: noteCol ? String(r[noteCol] || '').trim() : ''
+        };
+      });
+      return map;
+    }
+
+    function getActiveAbhaDemo() {
+      const blank = {};
+      DISTRICTS.forEach(d => { blank[d] = { pop: 0, aadhaar: 0, month: '', notes: '' }; });
+      try {
+        const saved = localStorage.getItem(ABHA_DEMO_STORE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            abhaUsingOverride = true;
+            DISTRICTS.forEach(d => {
+              const item = parsed[d] || {};
+              blank[d] = {
+                pop: parseAbhaNum(item.pop),
+                aadhaar: parseAbhaNum(item.aadhaar),
+                month: String(item.month || '').trim(),
+                notes: String(item.notes || '').trim()
+              };
+            });
+            return blank;
+          }
+        }
+      } catch (_) { /* ignore corrupt localStorage */ }
+      abhaUsingOverride = false;
+      if (abhaDemoFileData) {
+        DISTRICTS.forEach(d => {
+          const item = abhaDemoFileData[d] || {};
+          blank[d] = {
+            pop: parseAbhaNum(item.pop),
+            aadhaar: parseAbhaNum(item.aadhaar),
+            month: String(item.month || '').trim(),
+            notes: String(item.notes || '').trim()
+          };
+        });
+      }
+      return blank;
+    }
+
+    function covPillHtml(num, den) {
+      if (!den || den <= 0) return '<span class="cov-badge cov-na">—</span>';
+      const p = (num * 100) / den;
+      const cls = p >= 80 ? 'cov-high' : (p >= 50 ? 'cov-mid' : 'cov-low');
+      return `<span class="cov-badge ${cls}">${p.toFixed(1)}%</span>`;
+    }
+
+    function fmtNumOrDash(v, allowZero = true) {
+      if (!allowZero && v === 0) return '—';
+      return Number(v || 0).toLocaleString('en-IN');
+    }
+
+    function clearAbhaFile(kind) {
+      if (kind === 'abha') {
+        abhaRaw = null; abhaName = '';
+        abhaParsed = { byDist: {}, extraCols: [], extraByDist: {}, asOfDate: '' };
+        document.getElementById('z5txt').textContent = 'Click or drag & drop ABHA District sheet';
+        document.getElementById('z5sub').textContent = 'Filename with "abha" auto-loads from data/ folder';
+        document.getElementById('z5ico').className = 'fa-solid fa-id-card upload-zone-icon';
+        document.getElementById('z5ico').style.color = '#0369a1';
+        document.getElementById('zone5').classList.remove('ready');
+        document.getElementById('clearAbhaBtn').classList.add('hidden');
+      } else {
+        abhaDemoFileData = null; abhaDemoFileName = '';
+        document.getElementById('z6txt').textContent = 'Click or drag & drop Population & Aadhaar sheet';
+        document.getElementById('z6sub').textContent = 'abha_demographics.csv (auto-loads from data/ folder)';
+        document.getElementById('z6ico').className = 'fa-solid fa-people-group upload-zone-icon';
+        document.getElementById('z6ico').style.color = '#7c3aed';
+        document.getElementById('zone6').classList.remove('ready');
+        document.getElementById('clearAbhaDemoBtn').classList.add('hidden');
+      }
+      updateLoadedSummary();
+      renderP3Dashboard();
+    }
+
+    function renderP3EcosystemScorecard(totAbha, totPop, totAadhaar) {
+      // Pull LIVE counts from Page 1 (masterList) and Page 2 (snsEvents/hrlAllEvents)
+      const hmisTot = masterList.length;
+      const hmisAdp = masterList.filter(r => r.status === 'Facility is ABDM Enabled').length;
+      const hmisPct = hmisTot > 0 ? ((hmisAdp * 100) / hmisTot).toFixed(1) + '%' : '—';
+      document.getElementById('p3EcoHmisVal').textContent = hmisTot > 0 ? `${hmisAdp} / ${hmisTot}` : '—';
+      document.getElementById('p3EcoHmisSub').textContent = hmisTot > 0 ? `${hmisPct} approved facilities ABDM-enabled` : 'Load Page 1 data to display';
+
+      const snsTokAll = snsEvents.reduce((s, e) => s + e.c, 0);
+      const snsFacAll = new Set(snsEvents.map(e => e.id)).size;
+      document.getElementById('p3EcoSnsVal').textContent = snsRaw ? snsTokAll.toLocaleString('en-IN') : '—';
+      document.getElementById('p3EcoSnsSub').textContent = snsRaw ? `${snsFacAll} active facilities issuing OPD tokens` : 'S&S file not loaded';
+
+      const hrlAll = hrlAllEvents.reduce((s, e) => s + e.c, 0);
+      const hrlFacAll = new Set(hrlAllEvents.map(e => e.id)).size;
+      document.getElementById('p3EcoHrlVal').textContent = hrlRaw ? hrlAll.toLocaleString('en-IN') : '—';
+      document.getElementById('p3EcoHrlSub').textContent = hrlRaw ? `${hrlFacAll} active facilities linking records` : 'HRL file not loaded';
+
+      document.getElementById('p3EcoAbhaVal').textContent = abhaRaw ? totAbha.toLocaleString('en-IN') : '—';
+      if (abhaRaw && totAadhaar > 0) {
+        document.getElementById('p3EcoAbhaSub').textContent = `${((totAbha * 100) / totAadhaar).toFixed(1)}% of Aadhaar issued`;
+      } else if (abhaRaw && totPop > 0) {
+        document.getElementById('p3EcoAbhaSub').textContent = `${((totAbha * 100) / totPop).toFixed(1)}% of population`;
+      } else {
+        document.getElementById('p3EcoAbhaSub').textContent = abhaRaw ? 'Add Pop/Aadhaar baseline for %' : 'ABHA sheet not loaded yet';
+      }
+    }
+
+    function fmtGapOrSurplus(baseline, abha) {
+      if (!baseline || baseline <= 0) return '—';
+      const diff = baseline - abha;
+      if (diff >= 0) return diff.toLocaleString('en-IN');
+      return `<span style="color:#047857; font-weight:700;" title="Exceeds baseline">+${Math.abs(diff).toLocaleString('en-IN')}</span>`;
+    }
+
+    function renderP3Dashboard() {
+      const demo = getActiveAbhaDemo();
+      const rows = DISTRICTS.map(d => {
+        const pop = demo[d]?.pop || 0;
+        const aadhaar = demo[d]?.aadhaar || 0;
+        const abha = abhaParsed.byDist[d] || 0;
+        return {
+          district: d,
+          pop, aadhaar, abha,
+          diffPop: pop > 0 ? (pop - abha) : null,
+          diffAad: aadhaar > 0 ? (aadhaar - abha) : null
+        };
+      });
+
+      const totPop = rows.reduce((s, r) => s + r.pop, 0);
+      const totAad = rows.reduce((s, r) => s + r.aadhaar, 0);
+      const totAbha = rows.reduce((s, r) => s + r.abha, 0);
+      const totDiffPop = totPop > 0 ? (totPop - totAbha) : null;
+      const totDiffAad = totAad > 0 ? (totAad - totAbha) : null;
+
+      renderP3EcosystemScorecard(totAbha, totPop, totAad);
+
+      // Freshness pills
+      const abhaPill = document.getElementById('p3AbhaFilePill');
+      if (abhaRaw) {
+        abhaPill.className = 'p3-pill p3-pill-ok';
+        abhaPill.innerHTML = `<i class="fa-solid fa-circle-check"></i> ABHA: ${esc(abhaName)}${abhaParsed.asOfDate ? ` (${esc(abhaParsed.asOfDate)})` : ''}`;
+      } else {
+        abhaPill.className = 'p3-pill p3-pill-warn';
+        abhaPill.innerHTML = `<i class="fa-solid fa-file-circle-question"></i> ABHA Sheet: Not loaded yet`;
+      }
+
+      const demoPill = document.getElementById('p3DemoFilePill');
+      if (abhaUsingOverride) {
+        demoPill.className = 'p3-pill p3-pill-warn';
+        demoPill.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Baseline: Browser Override (Unsaved to GitHub)`;
+      } else if (abhaDemoFileName) {
+        demoPill.className = totPop > 0 || totAad > 0 ? 'p3-pill p3-pill-ok' : 'p3-pill';
+        demoPill.innerHTML = `<i class="fa-solid fa-people-group"></i> Baseline: ${esc(abhaDemoFileName)}`;
+      } else {
+        demoPill.className = 'p3-pill p3-pill-warn';
+        demoPill.innerHTML = `<i class="fa-solid fa-people-group"></i> Baseline: Not set yet`;
+      }
+
+      const monSet = [...new Set(DISTRICTS.map(d => demo[d]?.month).filter(Boolean))];
+      document.getElementById('p3DemoMonthTag').textContent = monSet.length ? `As of: ${monSet.join(', ')}` : '';
+      document.getElementById('p3EmptyHint').classList.toggle('hidden', Boolean(abhaRaw && (totPop > 0 || totAad > 0)));
+
+      // KPIs
+      document.getElementById('p3KpiPop').textContent = totPop > 0 ? totPop.toLocaleString('en-IN') : '—';
+      document.getElementById('p3KpiPopSub').textContent = monSet.length ? `Baseline month: ${monSet[0]}` : 'Update monthly baseline';
+
+      document.getElementById('p3KpiAadhaar').textContent = totAad > 0 ? totAad.toLocaleString('en-IN') : '—';
+      document.getElementById('p3KpiAadhaarSub').textContent = totPop > 0 ? `${((totAad * 100) / totPop).toFixed(1)}% of Population` : '% of Population: —';
+
+      document.getElementById('p3KpiAbha').textContent = abhaRaw ? totAbha.toLocaleString('en-IN') : '—';
+      document.getElementById('p3KpiAbhaPopSub').textContent = (abhaRaw && totPop > 0) ? `${((totAbha * 100) / totPop).toFixed(1)}% of Population` : 'vs Population: —';
+
+      document.getElementById('p3KpiAbhaAadhaar').textContent = (abhaRaw && totAad > 0) ? `${((totAbha * 100) / totAad).toFixed(1)}%` : '—';
+      document.getElementById('p3KpiAbhaGapSub').textContent = (abhaRaw && totDiffAad !== null)
+        ? (totDiffAad >= 0 ? `Gap vs Aadhaar: ${totDiffAad.toLocaleString('en-IN')}` : `Above Aadhaar by +${Math.abs(totDiffAad).toLocaleString('en-IN')}`)
+        : 'Remaining Gap: —';
+
+      // District comparison table
+      const tb = document.getElementById('p3DistrictTbody');
+      tb.innerHTML = '';
+      rows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="row-label">${distLabelHtml(r.district)}</td>
+          <td>${fmtNumOrDash(r.pop, false)}</td>
+          <td>${fmtNumOrDash(r.aadhaar, false)}</td>
+          <td>${covPillHtml(r.aadhaar, r.pop)}</td>
+          <td class="cell-adopted" style="font-weight:800;">${abhaRaw ? r.abha.toLocaleString('en-IN') : '—'}</td>
+          <td>${abhaRaw ? covPillHtml(r.abha, r.pop) : '<span class="cov-badge cov-na">—</span>'}</td>
+          <td>${abhaRaw ? covPillHtml(r.abha, r.aadhaar) : '<span class="cov-badge cov-na">—</span>'}</td>
+          <td>${abhaRaw ? fmtGapOrSurplus(r.pop, r.abha) : '—'}</td>
+          <td>${abhaRaw ? fmtGapOrSurplus(r.aadhaar, r.abha) : '—'}</td>`;
+        tb.appendChild(tr);
+      });
+      const gTr = document.createElement('tr');
+      gTr.className = 'grand-row';
+      gTr.innerHTML = `
+        <td class="row-label">U.T. Grand Total</td>
+        <td>${fmtNumOrDash(totPop, false)}</td>
+        <td>${fmtNumOrDash(totAad, false)}</td>
+        <td>${covPillHtml(totAad, totPop)}</td>
+        <td style="color:#047857;">${abhaRaw ? totAbha.toLocaleString('en-IN') : '—'}</td>
+        <td>${abhaRaw ? covPillHtml(totAbha, totPop) : '<span class="cov-badge cov-na">—</span>'}</td>
+        <td>${abhaRaw ? covPillHtml(totAbha, totAad) : '<span class="cov-badge cov-na">—</span>'}</td>
+        <td>${abhaRaw ? fmtGapOrSurplus(totPop, totAbha) : '—'}</td>
+        <td>${abhaRaw ? fmtGapOrSurplus(totAad, totAbha) : '—'}</td>`;
+      tb.appendChild(gTr);
+
+      // Grouped Horizontal Bar Chart
+      const maxVal = Math.max(1, ...rows.flatMap(r => [r.pop, r.aadhaar, r.abha]));
+      const barsEl = document.getElementById('p3GroupedBars');
+      barsEl.innerHTML = rows.map(r => {
+        const wPop = Math.round((r.pop / maxVal) * 100);
+        const wAad = Math.round((r.aadhaar / maxVal) * 100);
+        const wAbha = Math.round((r.abha / maxVal) * 100);
+        return `<div class="p3-dist-group">
+          <div class="p3-dist-title">${esc(tc(r.district))}</div>
+          <div class="p3-gbar-row">
+            <span class="p3-gbar-lbl">Population</span>
+            <div class="p3-gbar-track"><div class="p3-gbar-fill" style="width:${wPop}%;background:#64748b;"></div></div>
+            <span class="p3-gbar-num">${fmtNumOrDash(r.pop, false)}</span>
+          </div>
+          <div class="p3-gbar-row">
+            <span class="p3-gbar-lbl">Aadhaar</span>
+            <div class="p3-gbar-track"><div class="p3-gbar-fill" style="width:${wAad}%;background:#0284c7;"></div></div>
+            <span class="p3-gbar-num">${fmtNumOrDash(r.aadhaar, false)}</span>
+          </div>
+          <div class="p3-gbar-row">
+            <span class="p3-gbar-lbl">ABHA IDs</span>
+            <div class="p3-gbar-track"><div class="p3-gbar-fill" style="width:${wAbha}%;background:#059669;"></div></div>
+            <span class="p3-gbar-num">${abhaRaw ? r.abha.toLocaleString('en-IN') : '—'}</span>
+          </div>
+        </div>`;
+      }).join('');
+
+      // U.T. ABHA Saturation (highlighted vs Aadhaar Issued; NO Aadhaar-vs-Pop gauge; Population shown only as plain muted ref)
+      const gaugeRow = (lbl, num, den, color, sub, isPrimary = false) => {
+        const pct = den > 0 ? Math.min(100, (num * 100) / den) : 0;
+        const pctText = den > 0 ? `${((num * 100) / den).toFixed(1)}%` : '—';
+        return `<div class="p3-gauge-item${isPrimary ? ' p3-gauge-primary' : ''}">
+          <div class="p3-gauge-head"><span>${lbl}</span><strong>${pctText}</strong></div>
+          <div class="p3-gauge-track"><div class="p3-gauge-fill" style="width:${pct.toFixed(1)}%;background:${color};"></div></div>
+          <div class="p3-gauge-sub">${sub}</div>
+        </div>`;
+      };
+      const distAadBars = rows.map(r => {
+        const sub = (abhaRaw && r.aadhaar > 0)
+          ? `${r.abha.toLocaleString('en-IN')} / ${r.aadhaar.toLocaleString('en-IN')} Aadhaar Issued`
+          : 'Requires ABHA sheet + Aadhaar Issued';
+        const dPct = r.aadhaar > 0 ? (r.abha * 100) / r.aadhaar : 0;
+        const barCol = dPct >= 80 ? '#059669' : (dPct >= 50 ? '#d97706' : '#dc2626');
+        return gaugeRow(esc(tc(r.district)), abhaRaw ? r.abha : 0, r.aadhaar, barCol, sub, false);
+      }).join('');
+      const popRefText = (abhaRaw && totPop > 0) ? `${((totAbha * 100) / totPop).toFixed(1)}% (${totAbha.toLocaleString('en-IN')} / ${totPop.toLocaleString('en-IN')})` : '—';
+      document.getElementById('p3Gauges').innerHTML =
+        gaugeRow('U.T. ABHA Saturation vs Aadhaar Issued', abhaRaw ? totAbha : 0, totAad, '#059669',
+          (abhaRaw && totAad > 0) ? `${totAbha.toLocaleString('en-IN')} / ${totAad.toLocaleString('en-IN')} Aadhaar Issued (${totDiffAad >= 0 ? `${totDiffAad.toLocaleString('en-IN')} remaining` : `+${Math.abs(totDiffAad).toLocaleString('en-IN')} above baseline`})` : 'Requires ABHA sheet + Aadhaar Issued',
+          true)
+        + distAadBars
+        + `<div class="p3-gauge-ref"><span>ABHA vs Population (reference only)</span><strong>${popRefText}</strong></div>`;
+
+      // Optional extra numeric breakdown columns if present in cumulative ABHA sheet
+      const extraCard = document.getElementById('p3ExtraCard');
+      if (abhaRaw && abhaParsed.extraCols.length) {
+        extraCard.classList.remove('hidden');
+        document.getElementById('p3ExtraThead').innerHTML = `<tr><th class="row-th">District</th>${abhaParsed.extraCols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>`;
+        const eBody = DISTRICTS.map(d => {
+          const vals = abhaParsed.extraByDist[d] || {};
+          return `<tr><td class="row-label">${distLabelHtml(d)}</td>${abhaParsed.extraCols.map(c => `<td>${Number(vals[c] || 0).toLocaleString('en-IN')}</td>`).join('')}</tr>`;
+        }).join('');
+        const eTot = `<tr class="grand-row"><td class="row-label">U.T. Grand Total</td>${abhaParsed.extraCols.map(c => `<td>${DISTRICTS.reduce((s, d) => s + ((abhaParsed.extraByDist[d] && abhaParsed.extraByDist[d][c]) || 0), 0).toLocaleString('en-IN')}</td>`).join('')}</tr>`;
+        document.getElementById('p3ExtraTbody').innerHTML = eBody + eTot;
+      } else {
+        extraCard.classList.add('hidden');
+      }
+
+      if (isAdminLoggedIn && p3EditorOpen) renderP3Editor(demo);
+    }
+
+    function renderP3Editor(demo) {
+      const tb = document.getElementById('p3EditorTbody');
+      tb.innerHTML = DISTRICTS.map((d, i) => {
+        const it = demo[d] || { pop: 0, aadhaar: 0, month: '', notes: '' };
+        return `<tr>
+          <td class="row-label">${esc(tc(d))}</td>
+          <td><input id="p3EdPop_${i}" class="p3-num-input" type="number" min="0" value="${it.pop || 0}"></td>
+          <td><input id="p3EdAad_${i}" class="p3-num-input" type="number" min="0" value="${it.aadhaar || 0}"></td>
+          <td><input id="p3EdMon_${i}" class="p3-num-input p3-month-input" type="text" placeholder="e.g. Dec 2026" value="${esc(it.month || '')}"></td>
+          <td><input id="p3EdNote_${i}" class="p3-num-input" type="text" placeholder="Optional note" value="${esc(it.notes || '')}"></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function toggleP3AdminEditor(force) {
+      if (!isAdminLoggedIn) return openAdminModal();
+      p3EditorOpen = typeof force === 'boolean' ? force : !p3EditorOpen;
+      document.getElementById('p3AdminEditor').classList.toggle('hidden', !p3EditorOpen);
+      if (p3EditorOpen) renderP3Editor(getActiveAbhaDemo());
+    }
+
+    function readP3EditorValues() {
+      const data = {};
+      DISTRICTS.forEach((d, i) => {
+        data[d] = {
+          pop: parseAbhaNum((document.getElementById(`p3EdPop_${i}`) || {}).value),
+          aadhaar: parseAbhaNum((document.getElementById(`p3EdAad_${i}`) || {}).value),
+          month: String((document.getElementById(`p3EdMon_${i}`) || {}).value || '').trim(),
+          notes: String((document.getElementById(`p3EdNote_${i}`) || {}).value || '').trim()
+        };
+      });
+      return data;
+    }
+
+    function saveP3DemoBrowser() {
+      const data = readP3EditorValues();
+      localStorage.setItem(ABHA_DEMO_STORE_KEY, JSON.stringify(data));
+      renderP3Dashboard();
+      alert('Population & Aadhaar saved in this browser for preview. Click "Download abha_demographics.csv" and place it in data/ on GitHub to update for all viewers.');
+    }
+
+    function downloadAbhaDemoCSV() {
+      const data = p3EditorOpen ? readP3EditorValues() : getActiveAbhaDemo();
+      const rows = DISTRICTS.map(d => ({
+        District: d,
+        Population: data[d].pop || 0,
+        Aadhaar_Issued: data[d].aadhaar || 0,
+        As_Of_Month: data[d].month || '',
+        Notes: data[d].notes || ''
+      }));
+      dl(rows, 'abha_demographics.csv');
+    }
+
+    function resetP3DemoOverride() {
+      localStorage.removeItem(ABHA_DEMO_STORE_KEY);
+      renderP3Dashboard();
+    }
+
+    function exportAbhaCSV() {
+      const demo = getActiveAbhaDemo();
+      const fmtPct = (n, d) => (d > 0 ? ((n * 100) / d).toFixed(2) + '%' : '');
+      const out = DISTRICTS.map(d => {
+        const pop = demo[d]?.pop || 0;
+        const aad = demo[d]?.aadhaar || 0;
+        const abha = abhaParsed.byDist[d] || 0;
+        return {
+          District: tc(d),
+          Population: pop,
+          Aadhaar_Issued: aad,
+          Aadhaar_Pct_of_Pop: fmtPct(aad, pop),
+          ABHA_IDs_Generated: abha,
+          ABHA_Pct_of_Pop: fmtPct(abha, pop),
+          ABHA_Pct_of_Aadhaar: fmtPct(abha, aad),
+          Gap_vs_Pop: pop > 0 ? (pop - abha) : '',
+          Gap_vs_Aadhaar: aad > 0 ? (aad - abha) : '',
+          As_Of_Month: demo[d]?.month || ''
+        };
+      });
+      const totPop = out.reduce((s, r) => s + r.Population, 0);
+      const totAad = out.reduce((s, r) => s + r.Aadhaar_Issued, 0);
+      const totAbha = out.reduce((s, r) => s + r.ABHA_IDs_Generated, 0);
+      out.push({
+        District: 'U.T. Grand Total',
+        Population: totPop,
+        Aadhaar_Issued: totAad,
+        Aadhaar_Pct_of_Pop: fmtPct(totAad, totPop),
+        ABHA_IDs_Generated: totAbha,
+        ABHA_Pct_of_Pop: fmtPct(totAbha, totPop),
+        ABHA_Pct_of_Aadhaar: fmtPct(totAbha, totAad),
+        Gap_vs_Pop: totPop > 0 ? (totPop - totAbha) : '',
+        Gap_vs_Aadhaar: totAad > 0 ? (totAad - totAbha) : '',
+        As_Of_Month: ''
+      });
+      dl(out, 'ABHA_ID_Coverage_Report.csv');
+    }
+
+    // =====================================================================
     // TAB SWITCH & UTILS
     // =====================================================================
     function switchTab(id, btn) {
@@ -4275,6 +5540,8 @@
     // =====================================================================
     renderExclusions();
     applyP2DatePreset('month');
+    renderP3Dashboard();
+    switchPage(getSavedPageNum(), false);
     updateAdminUI(false);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAdminModal(); });
     if (window.location.protocol.startsWith('http')) {
