@@ -1936,6 +1936,39 @@
       white-space: nowrap;
     }
 
+    .th-source-tip {
+      position: relative;
+      cursor: help;
+      border-bottom: 1.5px dotted rgba(255, 255, 255, 0.78);
+      display: inline-block;
+      padding-bottom: 1px;
+    }
+
+    .th-source-tip::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 7px);
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.14s ease;
+      z-index: 25;
+    }
+
+    .th-source-tip:hover::after,
+    .th-source-tip:focus::after {
+      opacity: 1;
+    }
+
     /* AKS Personal Creator Monogram Badge */
     .site-footer {
       position: relative;
@@ -3093,7 +3126,7 @@
             <div>
               <p class="kpi-label">Aadhaar Issued (U.T.)</p>
               <p id="p3KpiAadhaar" class="kpi-value" style="color:#b45309;">—</p>
-              <p id="p3KpiAadhaarSub" class="kpi-sub">% of Population: —</p>
+              <p id="p3KpiAadhaarSub" class="kpi-sub">Across 3 districts</p>
             </div>
             <div class="kpi-icon kpi-icon-amber"><i class="fa-solid fa-fingerprint"></i></div>
           </div>
@@ -3144,9 +3177,8 @@
               <thead>
                 <tr>
                   <th class="row-th">District</th>
-                  <th>DDD-PHMP<br>Population</th>
-                  <th>Aadhaar Issued<br>by UT</th>
-                  <th class="th-amber">Aadhaar %<br>of Pop</th>
+                  <th title="Source: PHMP DDD application"><span class="th-source-tip" tabindex="0" data-tooltip="Source: PHMP DDD application">Population</span></th>
+                  <th>Aadhaar Issued<br>in the U.T</th>
                   <th class="th-green">ABHA IDs<br>Generated</th>
                   <th class="th-green">ABHA %<br>of Pop</th>
                   <th class="th-amber">ABHA %<br>of Aadhaar</th>
@@ -5311,7 +5343,7 @@
       document.getElementById('p3KpiPopSub').textContent = monSet.length ? `Baseline month: ${monSet[0]}` : 'Update monthly baseline';
 
       document.getElementById('p3KpiAadhaar').textContent = totAad > 0 ? totAad.toLocaleString('en-IN') : '—';
-      document.getElementById('p3KpiAadhaarSub').textContent = totPop > 0 ? `${((totAad * 100) / totPop).toFixed(1)}% of Population` : '% of Population: —';
+      document.getElementById('p3KpiAadhaarSub').textContent = monSet.length ? `Baseline month: ${monSet[0]}` : 'Across 3 districts';
 
       document.getElementById('p3KpiAbha').textContent = abhaRaw ? totAbha.toLocaleString('en-IN') : '—';
       document.getElementById('p3KpiAbhaPopSub').textContent = (abhaRaw && totPop > 0) ? `${((totAbha * 100) / totPop).toFixed(1)}% of Population` : 'vs Population: —';
@@ -5330,7 +5362,6 @@
           <td class="row-label">${distLabelHtml(r.district)}</td>
           <td>${fmtNumOrDash(r.pop, false)}</td>
           <td>${fmtNumOrDash(r.aadhaar, false)}</td>
-          <td>${covPillHtml(r.aadhaar, r.pop)}</td>
           <td class="cell-adopted" style="font-weight:800;">${abhaRaw ? r.abha.toLocaleString('en-IN') : '—'}</td>
           <td>${abhaRaw ? covPillHtml(r.abha, r.pop) : '<span class="cov-badge cov-na">—</span>'}</td>
           <td>${abhaRaw ? covPillHtml(r.abha, r.aadhaar) : '<span class="cov-badge cov-na">—</span>'}</td>
@@ -5344,7 +5375,6 @@
         <td class="row-label">U.T. Grand Total</td>
         <td>${fmtNumOrDash(totPop, false)}</td>
         <td>${fmtNumOrDash(totAad, false)}</td>
-        <td>${covPillHtml(totAad, totPop)}</td>
         <td style="color:#047857;">${abhaRaw ? totAbha.toLocaleString('en-IN') : '—'}</td>
         <td>${abhaRaw ? covPillHtml(totAbha, totPop) : '<span class="cov-badge cov-na">—</span>'}</td>
         <td>${abhaRaw ? covPillHtml(totAbha, totAad) : '<span class="cov-badge cov-na">—</span>'}</td>
@@ -5492,7 +5522,6 @@
           District: tc(d),
           Population: pop,
           Aadhaar_Issued: aad,
-          Aadhaar_Pct_of_Pop: fmtPct(aad, pop),
           ABHA_IDs_Generated: abha,
           ABHA_Pct_of_Pop: fmtPct(abha, pop),
           ABHA_Pct_of_Aadhaar: fmtPct(abha, aad),
@@ -5508,7 +5537,6 @@
         District: 'U.T. Grand Total',
         Population: totPop,
         Aadhaar_Issued: totAad,
-        Aadhaar_Pct_of_Pop: fmtPct(totAad, totPop),
         ABHA_IDs_Generated: totAbha,
         ABHA_Pct_of_Pop: fmtPct(totAbha, totPop),
         ABHA_Pct_of_Aadhaar: fmtPct(totAbha, totAad),
