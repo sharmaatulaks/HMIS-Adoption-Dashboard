@@ -1489,6 +1489,397 @@
       gap: 6px;
     }
 
+    /* ── Admin Executive Report Studio (Webpage Preview + Editable + Clean A4 PDF) ── */
+    .exec-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: #1e293b;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .exec-toolbar {
+      flex-shrink: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      border-bottom: 1.5px solid #334155;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .exec-tb-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .exec-tb-title {
+      font-weight: 800;
+      font-size: 14px;
+      color: #38bdf8;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-right: 4px;
+    }
+    .exec-radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #475569;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .exec-radio-pill input { accent-color: #38bdf8; margin: 0; cursor: pointer; }
+    .exec-radio-pill.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .exec-tb-select, .exec-tb-date {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    .exec-sec-chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .exec-sec-chk input { accent-color: #10b981; }
+    .exec-tb-sep { width: 1px; height: 22px; background: #334155; }
+    .exec-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 16px 40px;
+      background: #334155;
+    }
+    .exec-paper {
+      width: min(210mm, 100%);
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 13mm 13mm 12mm;
+      border-radius: 6px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+    .exec-paper.editing [contenteditable="true"] {
+      outline: 1.5px dashed #0284c7;
+      outline-offset: 2px;
+      background: rgba(224, 242, 254, 0.35);
+      border-radius: 4px;
+      cursor: text;
+    }
+    .exec-paper.editing [contenteditable="true"]:focus {
+      outline: 2px solid #0284c7;
+      background: rgba(224, 242, 254, 0.6);
+    }
+    .exec-letterhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #0f3c6e;
+    }
+    .exec-lh-left { display: flex; align-items: center; gap: 12px; }
+    .exec-lh-logo {
+      width: 58px; height: 58px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid #cbd5e1;
+      flex-shrink: 0;
+    }
+    .exec-lh-ut { font-size: 10.5px; font-weight: 800; color: #b45309; text-transform: uppercase; letter-spacing: 0.06em; }
+    .exec-lh-title { font-size: 19px; font-weight: 900; color: #0f3c6e; line-height: 1.18; margin: 2px 0; }
+    .exec-lh-sub { font-size: 11.5px; font-weight: 600; color: #475569; }
+    .exec-lh-meta { text-align: right; font-size: 10.5px; color: #334155; line-height: 1.55; flex-shrink: 0; }
+    .exec-scope-badge {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+    .exec-scope-badge.private { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .exec-scope-badge.public { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .exec-section {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: #ffffff;
+    }
+    .exec-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      margin-bottom: 9px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .exec-sec-head h3 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f3c6e;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+    }
+    .exec-sec-num {
+      display: inline-flex;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: #0f3c6e;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+    }
+    .exec-sec-tag { font-size: 10px; font-weight: 700; color: #64748b; }
+    .exec-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+    }
+    .exec-kpi {
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #0f3c6e;
+      border-radius: 8px;
+      padding: 8px 9px;
+      background: #f8fafc;
+    }
+    .exec-kpi.green { border-top-color: #059669; }
+    .exec-kpi.amber { border-top-color: #d97706; }
+    .exec-kpi.blue { border-top-color: #0284c7; }
+    .exec-kpi-lbl { font-size: 9.5px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.03em; }
+    .exec-kpi-val { font-size: 19px; font-weight: 900; color: #0f172a; margin: 2px 0 1px; line-height: 1.1; }
+    .exec-kpi-sub { font-size: 9.5px; color: #64748b; font-weight: 600; }
+    .exec-tbl-title { font-size: 11px; font-weight: 800; color: #1e293b; margin: 8px 0 4px; }
+    .exec-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.2px;
+      margin-bottom: 4px;
+    }
+    .exec-tbl th {
+      background: #0f3c6e;
+      color: #ffffff;
+      padding: 5px 6px;
+      text-align: center;
+      font-weight: 700;
+      border: 1px solid #0f3c6e;
+      font-size: 9.6px;
+    }
+    .exec-tbl th.left, .exec-tbl td.left { text-align: left; }
+    .exec-tbl td {
+      padding: 4.5px 6px;
+      border: 1px solid #cbd5e1;
+      text-align: center;
+      color: #0f172a;
+      vertical-align: middle;
+    }
+    .exec-tbl tr.tot td { background: #eff6ff; font-weight: 800; color: #0f3c6e; }
+    .exec-tbl tbody tr { break-inside: avoid; }
+    .exec-bar-wrap { width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; min-width: 55px; }
+    .exec-bar-fill { height: 100%; border-radius: 999px; }
+    .exec-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .exec-notes-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0284c7;
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #1e293b;
+      white-space: pre-wrap;
+    }
+    .exec-foot {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 9.5px;
+      color: #64748b;
+    }
+    .exec-foot-brand {
+      font-weight: 800;
+      color: #0f3c6e;
+      white-space: nowrap;
+    }
+    @page exec_report {
+      size: A4 portrait;
+      margin: 10mm 10mm 16mm 10mm;
+      @bottom-left {
+        content: "ABDM, DNH and DD";
+        text-align: left;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        font-size: 8pt;
+        font-weight: 800;
+        color: #0f3c6e;
+        border-top: 1px solid #cbd5e1;
+        padding: 5px 12px 0 0;
+        margin-top: 4px;
+        vertical-align: top;
+        white-space: nowrap;
+      }
+      @bottom-center {
+        content: "Executive Progress Report";
+        text-align: center;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        font-size: 7pt;
+        color: #64748b;
+        line-height: 1.25;
+        border-top: 1px solid #cbd5e1;
+        padding: 5px 10px 0 10px;
+        margin-top: 4px;
+        vertical-align: top;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        text-align: right;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        font-size: 8pt;
+        font-weight: 700;
+        color: #334155;
+        border-top: 1px solid #cbd5e1;
+        padding: 5px 0 0 12px;
+        margin-top: 4px;
+        vertical-align: top;
+        white-space: nowrap;
+      }
+    }
+    @media print {
+      body.printing-exec-report > *:not(#execReportOverlay) { display: none !important; }
+      body.printing-exec-report #execReportOverlay {
+        position: static !important;
+        inset: auto !important;
+        background: #fff !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      body.printing-exec-report .exec-toolbar { display: none !important; }
+      body.printing-exec-report .exec-foot { display: none !important; }
+      body.printing-exec-report .exec-scroll {
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #fff !important;
+      }
+      body.printing-exec-report .exec-paper {
+        page: exec_report;
+        display: block !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+      body.printing-exec-report .exec-letterhead {
+        margin-bottom: 8px !important;
+        padding-bottom: 7px !important;
+      }
+      body.printing-exec-report .exec-lh-logo { width: 48px !important; height: 48px !important; }
+      body.printing-exec-report .exec-lh-title { font-size: 16.5px !important; }
+      body.printing-exec-report .exec-notes-box {
+        margin-bottom: 8px !important;
+        padding: 6px 9px !important;
+        font-size: 9.6px !important;
+        line-height: 1.4 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      body.printing-exec-report #erBodyContent {
+        display: block !important;
+      }
+      body.printing-exec-report .exec-section {
+        margin-bottom: 8px !important;
+        padding: 8px 10px !important;
+        border-radius: 6px !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
+      body.printing-exec-report .exec-sec-head {
+        padding-bottom: 4px !important;
+        margin-bottom: 6px !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+      body.printing-exec-report .exec-sec-head h3 { font-size: 12px !important; }
+      body.printing-exec-report .exec-kpi-grid {
+        gap: 6px !important;
+        margin-bottom: 6px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      body.printing-exec-report .exec-kpi { padding: 5px 7px !important; }
+      body.printing-exec-report .exec-kpi-val { font-size: 15.5px !important; }
+      body.printing-exec-report .exec-tbl-title {
+        font-size: 10px !important;
+        margin: 6px 0 3px;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+      body.printing-exec-report .exec-tbl {
+        font-size: 9px !important;
+        margin-bottom: 6px;
+        break-inside: auto !important;
+      }
+      body.printing-exec-report .exec-tbl thead { display: table-header-group; }
+      body.printing-exec-report .exec-tbl th { padding: 3.5px 5px !important; font-size: 8.6px !important; }
+      body.printing-exec-report .exec-tbl td { padding: 3px 5px !important; }
+      body.printing-exec-report .exec-tbl tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+      body.printing-exec-report .exec-two-col {
+        gap: 8px !important;
+        margin-top: 5px !important;
+        break-inside: auto !important;
+      }
+      body.printing-exec-report .exec-section:last-of-type { margin-bottom: 0 !important; }
+      body.printing-exec-report [contenteditable="true"] {
+        outline: none !important;
+        background: transparent !important;
+      }
+    }
+
     @media print {
       .no-print {
         display: none !important;
@@ -2151,6 +2542,10 @@
           <button id="toggleUploadBtn" onclick="toggleUploadPanel()" class="btn btn-outline hidden">
             <i class="fa-solid fa-folder-open" style="color:var(--blue);"></i>
             <span>Files</span>
+          </button>
+          <button id="execReportBtn" type="button" onclick="openExecReportStudio()" class="btn btn-primary hidden" title="Admin-Only Editable Executive Report (ABDM/ABHA, HMIS &amp; Scan &amp; Share)">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>Executive Report</span>
           </button>
           <button onclick="window.print()" class="btn btn-outline">
             <i class="fa-solid fa-print"></i>
@@ -3268,6 +3663,98 @@
       aria-label="Designed &amp; Built by Atul Kumar Sharma">AKS</span>
   </footer>
 
+  <!-- ══════════════════════════════════════════════════════ ADMIN EXECUTIVE REPORT STUDIO -->
+  <div id="execReportOverlay" class="exec-overlay hidden" role="dialog" aria-modal="true" aria-label="Admin Executive Report Studio">
+    <div class="exec-toolbar no-print">
+      <div class="exec-tb-group">
+        <span class="exec-tb-title"><i class="fa-solid fa-file-shield"></i> Executive Report Studio</span>
+        <span class="exec-tb-sep"></span>
+        <!-- Shared Ownership Radio Filter (All / Private / Public) -->
+        <label class="exec-radio-pill active" id="erLblAll">
+          <input type="radio" name="execOwnership" value="Total" checked onchange="setExecReportOwnership('Total')"> All
+        </label>
+        <label class="exec-radio-pill" id="erLblPrivate">
+          <input type="radio" name="execOwnership" value="Private" onchange="setExecReportOwnership('Private')"> Private
+        </label>
+        <label class="exec-radio-pill" id="erLblPublic">
+          <input type="radio" name="execOwnership" value="Public" onchange="setExecReportOwnership('Public')"> Public
+        </label>
+        <span class="exec-tb-sep"></span>
+        <!-- Period Selector for Scan & Share & HRL -->
+        <select id="execPeriodMode" class="exec-tb-select" onchange="onExecPeriodChange()">
+          <option value="all">S&amp;S / HRL: All-Time</option>
+          <option value="page2">S&amp;S / HRL: Current Page 2 Filter</option>
+          <option value="custom">S&amp;S / HRL: Custom Range</option>
+        </select>
+        <span id="execCustomDates" class="hidden" style="display:inline-flex; align-items:center; gap:4px;">
+          <input type="date" id="execStartDate" class="exec-tb-date" onchange="renderExecReport()">
+          <span style="font-size:11px; color:#94a3b8;">to</span>
+          <input type="date" id="execEndDate" class="exec-tb-date" onchange="renderExecReport()">
+        </span>
+      </div>
+      <div class="exec-tb-group">
+        <label class="exec-sec-chk"><input type="checkbox" id="erChkAbha" checked onchange="toggleExecSection('abha', this.checked)"> ABDM/ABHA</label>
+        <label class="exec-sec-chk"><input type="checkbox" id="erChkHmis" checked onchange="toggleExecSection('hmis', this.checked)"> HMIS</label>
+        <label class="exec-sec-chk"><input type="checkbox" id="erChkSns" checked onchange="toggleExecSection('sns', this.checked)"> S&amp;S &amp; HRL</label>
+        <span class="exec-tb-sep"></span>
+        <button type="button" id="execEditToggleBtn" class="btn btn-outline" style="padding:6px 11px; font-size:12px;" onclick="toggleExecEditMode()">
+          <i class="fa-solid fa-pen-to-square"></i> Edit Text: ON
+        </button>
+        <button type="button" class="btn btn-outline" style="padding:6px 11px; font-size:12px;" onclick="resetExecAutoText()">
+          <i class="fa-solid fa-rotate"></i> Auto-Draft
+        </button>
+        <button type="button" class="btn btn-success" style="padding:6px 12px; font-size:12px;" onclick="printExecReport()">
+          <i class="fa-solid fa-file-pdf"></i> Print / Save PDF
+        </button>
+        <button type="button" class="btn btn-danger-soft" style="padding:6px 10px; font-size:12px;" onclick="closeExecReportStudio()">
+          ✕ Close
+        </button>
+      </div>
+    </div>
+
+    <div class="exec-scroll">
+      <article id="execPaper" class="exec-paper editing">
+        <!-- Official UT / NHA Letterhead -->
+        <header class="exec-letterhead">
+          <div class="exec-lh-left">
+            <img src="abdm-logo.jpg" alt="ABDM" class="exec-lh-logo" onerror="this.style.display='none'">
+            <div>
+              <div class="exec-lh-ut" contenteditable="true">U.T. of Dadra &amp; Nagar Haveli and Daman &amp; Diu &bull; National Health Authority</div>
+              <h2 id="erDocTitle" class="exec-lh-title" contenteditable="true">ABDM Executive Progress Report — All Facilities</h2>
+              <div id="erDocSub" class="exec-lh-sub" contenteditable="true">ABDM Overview &amp; ABHA &bull; HMIS Onboarding &bull; Scan &amp; Share &amp; Health Records Linked (Summary KPIs)</div>
+            </div>
+          </div>
+          <div class="exec-lh-meta">
+            <div><strong>Date:</strong> <span id="erDocDate" contenteditable="true"></span></div>
+            <div><strong>Ref No:</strong> <span id="erDocRef" contenteditable="true">ABDM/DNHDD/RPT/2026</span></div>
+            <div><span id="erScopeBadge" class="exec-scope-badge">ALL FACILITIES</span></div>
+          </div>
+        </header>
+
+        <!-- Editable Executive Highlights -->
+        <section id="erHighlightsBox" class="exec-notes-box" contenteditable="true"></section>
+
+        <!-- Dynamic Ordered Sections (1: ABDM & ABHA, 2: HMIS Onboarding, 3: Scan & Share & HRL) -->
+        <div id="erBodyContent" style="display:flex; flex-direction:column; gap:13px;"></div>
+
+        <!-- Editable Key Observations / Action Points -->
+        <section class="exec-section">
+          <div class="exec-sec-head">
+            <h3><i class="fa-solid fa-clipboard-list" style="color:#0284c7;"></i> Key Observations &amp; Next Action Points</h3>
+            <span class="exec-sec-tag">Editable</span>
+          </div>
+          <div id="erActionsBox" class="exec-notes-box" style="border-left-color:#059669;" contenteditable="true"></div>
+        </section>
+
+        <footer class="exec-foot">
+          <span class="exec-foot-brand">ABDM, DNH and DD</span>
+          <span id="erFootMeta" style="text-align:center;"></span>
+          <span style="white-space:nowrap; font-weight:700; color:#334155;">Page X of Y on PDF</span>
+        </footer>
+      </article>
+    </div>
+  </div>
+
   <!-- ══════════════════════════════════════════════════════ ADMIN LOGIN MODAL -->
   <div id="adminModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this) closeAdminModal()">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
@@ -3940,11 +4427,17 @@
       const p2GuestBtn = document.getElementById('p2GuestLoginBtn');
       const p3AdminEditBtn = document.getElementById('p3AdminEditBtn');
       const p3AdminEditor = document.getElementById('p3AdminEditor');
+      const execReportBtn = document.getElementById('execReportBtn');
 
       if (pageBar) pageBar.classList.toggle('hidden', !(hasData || isAdminLoggedIn));
       if (p2AdminBtn) p2AdminBtn.classList.toggle('hidden', !isAdminLoggedIn);
       if (p2GuestBtn) p2GuestBtn.classList.toggle('hidden', isAdminLoggedIn);
       if (p3AdminEditBtn) p3AdminEditBtn.classList.toggle('hidden', !isAdminLoggedIn);
+      if (execReportBtn) execReportBtn.classList.toggle('hidden', !isAdminLoggedIn);
+      if (!isAdminLoggedIn) {
+        const ov = document.getElementById('execReportOverlay');
+        if (ov) ov.classList.add('hidden');
+      }
       if (p3AdminEditor && !isAdminLoggedIn) {
         p3EditorOpen = false;
         p3AdminEditor.classList.add('hidden');
@@ -5564,6 +6057,468 @@
       : esc(tc(d));
 
     // =====================================================================
+    // ADMIN-ONLY EDITABLE EXECUTIVE REPORT STUDIO
+    // Order: 1) ABDM Overview & ABHA  2) HMIS Onboarding  3) Scan & Share & HRL
+    // (Excludes all raw facility line lists; supports All / Private / Public radios)
+    // =====================================================================
+    let execReportOwnership = 'Total'; // 'Total' | 'Private' | 'Public'
+    let execReportEditMode = true;
+    let execReportSections = { abha: true, hmis: true, sns: true };
+    let execReportCustomTextDirty = false;
+    let execReportTitleDirty = false;
+
+    function execScopeLabel(mode) {
+      if (mode === 'Private') return 'Private Facilities';
+      if (mode === 'Public') return 'Public (Govt) Facilities';
+      return 'All Facilities (Public & Private)';
+    }
+
+    function execFilterListByOwnership(list, mode) {
+      if (mode === 'Private') return list.filter(r => r.ownership === 'Private');
+      if (mode === 'Public') return list.filter(r => r.ownership === 'Public');
+      return list;
+    }
+
+    function execMatchHrlOwnership(ev, mode) {
+      if (mode === 'Total') return true;
+      return Boolean(ev && (!ev.own || ev.own === mode));
+    }
+
+    function execGetPeriodBounds() {
+      const pm = document.getElementById('execPeriodMode')?.value || 'all';
+      if (pm === 'all') return { start: '', end: '', label: 'All-Time' };
+      if (pm === 'page2') return { start: p2Start || '', end: p2End || '', label: getP2PeriodLabel() };
+      const st = document.getElementById('execStartDate')?.value || '';
+      const en = document.getElementById('execEndDate')?.value || '';
+      let lbl = 'All-Time';
+      if (st && en) lbl = `${st} to ${en}`;
+      else if (st) lbl = `From ${st}`;
+      else if (en) lbl = `Up to ${en}`;
+      return { start: st, end: en, label: lbl };
+    }
+
+    function execInRange(dateIso, start, end) {
+      if (!start && !end) return true;
+      if (!dateIso) return false;
+      if (start && dateIso < start) return false;
+      if (end && dateIso > end) return false;
+      return true;
+    }
+
+    function execBarHtml(pct, color = '#0284c7') {
+      const w = Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(1);
+      return `<div class="exec-bar-wrap"><div class="exec-bar-fill" style="width:${w}%; background:${color};"></div></div>`;
+    }
+
+    function openExecReportStudio() {
+      if (!isAdminLoggedIn) {
+        openAdminModal();
+        return;
+      }
+      execReportOwnership = ownershipFilter || 'Total';
+      execReportCustomTextDirty = false;
+      execReportTitleDirty = false;
+      const radios = document.querySelectorAll('input[name="execOwnership"]');
+      radios.forEach(r => { r.checked = (r.value === execReportOwnership); });
+      syncExecOwnershipPills();
+      document.getElementById('erDocDate').textContent = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const pm = document.getElementById('execPeriodMode');
+      if (pm) pm.value = (p2Start || p2End) ? 'page2' : 'all';
+      const stEl = document.getElementById('execStartDate');
+      const enEl = document.getElementById('execEndDate');
+      if (stEl && !stEl.value) stEl.value = p2Start || '';
+      if (enEl && !enEl.value) enEl.value = p2End || '';
+      onExecPeriodChange(true);
+      document.getElementById('execReportOverlay').classList.remove('hidden');
+      renderExecReport(true);
+    }
+
+    function closeExecReportStudio() {
+      document.getElementById('execReportOverlay').classList.add('hidden');
+      document.body.classList.remove('printing-exec-report');
+    }
+
+    function syncExecOwnershipPills() {
+      document.getElementById('erLblAll')?.classList.toggle('active', execReportOwnership === 'Total');
+      document.getElementById('erLblPrivate')?.classList.toggle('active', execReportOwnership === 'Private');
+      document.getElementById('erLblPublic')?.classList.toggle('active', execReportOwnership === 'Public');
+    }
+
+    function setExecReportOwnership(mode) {
+      if (!isAdminLoggedIn) return;
+      execReportOwnership = mode;
+      syncExecOwnershipPills();
+      renderExecReport(!execReportCustomTextDirty);
+    }
+
+    function onExecPeriodChange(skipRender = false) {
+      const pm = document.getElementById('execPeriodMode')?.value || 'all';
+      const wrap = document.getElementById('execCustomDates');
+      if (wrap) wrap.classList.toggle('hidden', pm !== 'custom');
+      if (!skipRender) renderExecReport(!execReportCustomTextDirty);
+    }
+
+    function toggleExecSection(key, visible) {
+      execReportSections[key] = Boolean(visible);
+      renderExecReport(false);
+    }
+
+    function toggleExecEditMode() {
+      execReportEditMode = !execReportEditMode;
+      const paper = document.getElementById('execPaper');
+      const btn = document.getElementById('execEditToggleBtn');
+      if (paper) {
+        paper.classList.toggle('editing', execReportEditMode);
+        paper.querySelectorAll('[contenteditable]').forEach(el => {
+          el.setAttribute('contenteditable', execReportEditMode ? 'true' : 'false');
+        });
+      }
+      if (btn) btn.innerHTML = `<i class="fa-solid fa-pen-to-square"></i> Edit Text: ${execReportEditMode ? 'ON' : 'OFF'}`;
+    }
+
+    function resetExecAutoText() {
+      execReportCustomTextDirty = false;
+      execReportTitleDirty = false;
+      renderExecReport(true);
+    }
+
+    function printExecReport() {
+      if (!isAdminLoggedIn) return;
+      document.body.classList.add('printing-exec-report');
+      let dynStyle = document.getElementById('execPrintPageStyle');
+      if (!dynStyle) {
+        dynStyle = document.createElement('style');
+        dynStyle.id = 'execPrintPageStyle';
+        document.head.appendChild(dynStyle);
+      }
+      const rawMeta = (document.getElementById('erFootMeta')?.textContent || 'Executive Progress Report').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, ' ');
+      dynStyle.textContent = `@page exec_report { @bottom-center { content: "${rawMeta}"; } }`;
+      const cleanup = () => {
+        document.body.classList.remove('printing-exec-report');
+        if (dynStyle) dynStyle.textContent = '';
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      setTimeout(() => {
+        window.print();
+        setTimeout(cleanup, 1200);
+      }, 120);
+    }
+
+    function renderExecReport(updateNarrative = true) {
+      if (!isAdminLoggedIn) return;
+      const mode = execReportOwnership;
+      const scopeLbl = execScopeLabel(mode);
+      const period = execGetPeriodBounds();
+
+      // Update header badge & dynamic title/topic
+      const badge = document.getElementById('erScopeBadge');
+      if (badge) {
+        badge.className = 'exec-scope-badge' + (mode === 'Private' ? ' private' : (mode === 'Public' ? ' public' : ''));
+        badge.textContent = mode === 'Total' ? 'ALL FACILITIES' : (mode === 'Private' ? 'PRIVATE FACILITIES' : 'PUBLIC (GOVT) FACILITIES');
+      }
+      if (updateNarrative || !execReportTitleDirty) {
+        document.getElementById('erDocTitle').textContent = `ABDM Executive Progress Report — ${scopeLbl}`;
+        const activeNames = [
+          execReportSections.abha ? 'ABDM Overview & ABHA' : '',
+          execReportSections.hmis ? `HMIS Onboarding (${mode})` : '',
+          execReportSections.sns ? `Scan & Share & HRL (${period.label})` : ''
+        ].filter(Boolean).join(' • ');
+        document.getElementById('erDocSub').textContent = activeNames || 'Executive Summary KPIs';
+      }
+
+      // Compute shared metrics
+      // 1) ABDM & ABHA (Page 3 — always UT-wide)
+      const demo = getActiveAbhaDemo();
+      const abhaRows = DISTRICTS.map(d => {
+        const pop = demo[d]?.pop || 0;
+        const aad = demo[d]?.aadhaar || 0;
+        const abha = abhaParsed.byDist[d] || 0;
+        return { d, pop, aad, abha };
+      });
+      const totPop = abhaRows.reduce((s, r) => s + r.pop, 0);
+      const totAad = abhaRows.reduce((s, r) => s + r.aad, 0);
+      const totAbha = abhaRows.reduce((s, r) => s + r.abha, 0);
+      const abhaPopPct = totPop > 0 ? ((totAbha * 100) / totPop).toFixed(1) : null;
+      const abhaAadPct = totAad > 0 ? ((totAbha * 100) / totAad).toFixed(1) : null;
+      const monSet = [...new Set(DISTRICTS.map(d => demo[d]?.month).filter(Boolean))];
+
+      // 2) HMIS Onboarding (Page 1 — respects All / Private / Public!)
+      const hmisList = execFilterListByOwnership(masterList, mode);
+      const hTot = hmisList.length;
+      const hAdp = hmisList.filter(r => r.status === 'Facility is ABDM Enabled').length;
+      const hPnd = hTot - hAdp;
+      const hRate = hTot > 0 ? ((hAdp / hTot) * 100).toFixed(2) : '0.00';
+
+      // 3) Scan & Share & HRL (Page 2 — respects All / Private / Public + Period!)
+      const snsByFac = {}, hrlByFac = {};
+      let allTimeSns = 0, periodSns = 0;
+      for (const ev of snsEvents) {
+        const fac = masterById[ev.id];
+        if (!fac || (mode !== 'Total' && fac.ownership !== mode)) continue;
+        allTimeSns += ev.c;
+        let rec = snsByFac[ev.id];
+        if (!rec) rec = snsByFac[ev.id] = { p: 0, t: 0 };
+        rec.t += ev.c;
+        if (execInRange(ev.d, period.start, period.end)) { rec.p += ev.c; periodSns += ev.c; }
+      }
+      for (const ev of hrlEvents) {
+        const fac = masterById[ev.id];
+        if (!fac || (mode !== 'Total' && fac.ownership !== mode)) continue;
+        let rec = hrlByFac[ev.id];
+        if (!rec) rec = hrlByFac[ev.id] = { p: 0, t: 0 };
+        rec.t += ev.c;
+        if (execInRange(ev.d, period.start, period.end)) rec.p += ev.c;
+      }
+      const hrlDistP = {}, hrlDistT = {};
+      let periodHrl = 0, allTimeHrl = 0;
+      for (const ev of hrlAllEvents) {
+        if (!execMatchHrlOwnership(ev, mode)) continue;
+        allTimeHrl += ev.c;
+        hrlDistT[ev.dist] = (hrlDistT[ev.dist] || 0) + ev.c;
+        if (execInRange(ev.d, period.start, period.end)) {
+          periodHrl += ev.c;
+          hrlDistP[ev.dist] = (hrlDistP[ev.dist] || 0) + ev.c;
+        }
+      }
+      const snsActiveFac = hmisList.filter(r => (snsByFac[r.hfrId]?.p || 0) > 0).length;
+      const hrlActiveFac = hmisList.filter(r => (hrlByFac[r.hfrId]?.p || 0) > 0).length;
+
+      // Auto-draft executive highlights & action points
+      if (updateNarrative) {
+        const hlLines = [];
+        if (execReportSections.abha && (totAbha > 0 || totPop > 0)) {
+          hlLines.push(`• ABHA Coverage (UT): ${totAbha.toLocaleString('en-IN')} ABHA IDs created` + (abhaPopPct ? ` (${abhaPopPct}% of Population)` : '') + (abhaAadPct ? ` / ${abhaAadPct}% of Aadhaar issued` : '') + '.');
+        }
+        if (execReportSections.hmis) {
+          hlLines.push(`• HMIS Onboarding (${scopeLbl}): ${hAdp} of ${hTot} approved facilities are ABDM-enabled (${hRate}%), with ${hPnd} pending onboarding.`);
+        }
+        if (execReportSections.sns) {
+          hlLines.push(`• Scan & Share (${period.label}): ${periodSns.toLocaleString('en-IN')} OPD tokens across ${snsActiveFac} active facilities (All-Time: ${allTimeSns.toLocaleString('en-IN')}).`);
+          hlLines.push(`• Health Records Linked (${period.label}): ${periodHrl.toLocaleString('en-IN')} records linked across ${hrlActiveFac} active facilities (All-Time: ${allTimeHrl.toLocaleString('en-IN')}).`);
+        }
+        document.getElementById('erHighlightsBox').textContent = hlLines.length
+          ? `Executive Summary Snapshot:\n${hlLines.join('\n')}`
+          : 'Executive Summary Snapshot: Select at least one section above to populate KPIs.';
+
+        const actLines = [];
+        if (hPnd > 0) actLines.push(`1. Prioritize onboarding and ABDM integration for the ${hPnd} pending ${mode === 'Total' ? 'public/private' : mode.toLowerCase()} facilities.`);
+        else if (hTot > 0) actLines.push(`1. Maintain 100% ABDM-enabled HMIS status across all ${hTot} approved ${mode === 'Total' ? '' : mode.toLowerCase() + ' '}facilities.`);
+        actLines.push(`2. Sustain QR-based Scan & Share usage across OPDs and expand active facility count (currently ${snsActiveFac}/${hTot}).`);
+        actLines.push(`3. Accelerate Health Record Linking (HRL) at facilities with low record-linking volume.`);
+        if (totAad > totAbha && totAbha > 0) actLines.push(`4. Drive ABHA creation camps to close the remaining gap of ${(totAad - totAbha).toLocaleString('en-IN')} vs Aadhaar issued.`);
+        document.getElementById('erActionsBox').textContent = actLines.join('\n');
+      }
+
+      // Build ordered sections: 1) ABDM & ABHA  2) HMIS Onboarding  3) Scan & Share & HRL
+      const parts = [];
+      let secNo = 1;
+
+      if (execReportSections.abha) {
+        const abhaTrs = abhaRows.map(r => {
+          const pp = r.pop > 0 ? (r.abha * 100) / r.pop : 0;
+          const ap = r.aad > 0 ? (r.abha * 100) / r.aad : 0;
+          const pGap = r.pop > 0 ? r.pop - r.abha : null;
+          const aGap = r.aad > 0 ? r.aad - r.abha : null;
+          return `<tr>
+            <td class="left"><strong>${esc(tc(r.d))}</strong></td>
+            <td>${r.pop > 0 ? r.pop.toLocaleString('en-IN') : '—'}</td>
+            <td>${r.aad > 0 ? r.aad.toLocaleString('en-IN') : '—'}</td>
+            <td style="font-weight:800; color:#047857;">${abhaRaw ? r.abha.toLocaleString('en-IN') : '—'}</td>
+            <td>${r.pop > 0 && abhaRaw ? pp.toFixed(1) + '%' : '—'}</td>
+            <td style="width:90px;">${r.aad > 0 && abhaRaw ? execBarHtml(ap, ap >= 90 ? '#10b981' : (ap >= 70 ? '#2563eb' : '#f59e0b')) : '—'}</td>
+            <td>${r.aad > 0 && abhaRaw ? ap.toFixed(1) + '%' : '—'}</td>
+            <td>${pGap !== null && abhaRaw ? (pGap >= 0 ? pGap.toLocaleString('en-IN') : '+' + Math.abs(pGap).toLocaleString('en-IN')) : '—'}</td>
+            <td>${aGap !== null && abhaRaw ? (aGap >= 0 ? aGap.toLocaleString('en-IN') : '+' + Math.abs(aGap).toLocaleString('en-IN')) : '—'}</td>
+          </tr>`;
+        }).join('');
+        const totGapP = totPop > 0 ? totPop - totAbha : null;
+        const totGapA = totAad > 0 ? totAad - totAbha : null;
+        parts.push(`
+          <section class="exec-section">
+            <div class="exec-sec-head">
+              <h3><span class="exec-sec-num">${secNo++}</span> ABDM Overview &amp; ABHA Coverage</h3>
+              <span class="exec-sec-tag">UT-Wide Snapshot${monSet.length ? ' • Baseline: ' + esc(monSet[0]) : ''}${abhaParsed.asOfDate ? ' • ABHA: ' + esc(abhaParsed.asOfDate) : ''}</span>
+            </div>
+            <div class="exec-kpi-grid">
+              <div class="exec-kpi"><div class="exec-kpi-lbl">Total Population</div><div class="exec-kpi-val">${totPop > 0 ? totPop.toLocaleString('en-IN') : '—'}</div><div class="exec-kpi-sub">3 Districts Baseline</div></div>
+              <div class="exec-kpi amber"><div class="exec-kpi-lbl">Aadhaar Issued</div><div class="exec-kpi-val" style="color:#b45309;">${totAad > 0 ? totAad.toLocaleString('en-IN') : '—'}</div><div class="exec-kpi-sub">Eligible Benchmark</div></div>
+              <div class="exec-kpi green"><div class="exec-kpi-lbl">ABHA IDs Created</div><div class="exec-kpi-val" style="color:#047857;">${abhaRaw ? totAbha.toLocaleString('en-IN') : '—'}</div><div class="exec-kpi-sub">${abhaPopPct ? abhaPopPct + '% of Population' : '—'}</div></div>
+              <div class="exec-kpi blue"><div class="exec-kpi-lbl">ABHA vs Aadhaar</div><div class="exec-kpi-val" style="color:#0f3c6e;">${abhaAadPct ? abhaAadPct + '%' : '—'}</div><div class="exec-kpi-sub">${totGapA !== null && abhaRaw ? (totGapA >= 0 ? 'Gap: ' + totGapA.toLocaleString('en-IN') : 'Surplus: +' + Math.abs(totGapA).toLocaleString('en-IN')) : '—'}</div></div>
+            </div>
+            <div class="exec-tbl-title">District-Wise ABHA Coverage vs Population &amp; Aadhaar</div>
+            <table class="exec-tbl">
+              <thead><tr>
+                <th class="left">District</th><th>Population</th><th>Aadhaar Issued</th><th>ABHA Created</th>
+                <th>% Pop</th><th>Coverage Bar</th><th>% Aadhaar</th><th>Gap (Pop)</th><th>Gap (Aadhaar)</th>
+              </tr></thead>
+              <tbody>
+                ${abhaTrs}
+                <tr class="tot">
+                  <td class="left">U.T. Grand Total</td>
+                  <td>${totPop > 0 ? totPop.toLocaleString('en-IN') : '—'}</td>
+                  <td>${totAad > 0 ? totAad.toLocaleString('en-IN') : '—'}</td>
+                  <td>${abhaRaw ? totAbha.toLocaleString('en-IN') : '—'}</td>
+                  <td>${abhaPopPct ? abhaPopPct + '%' : '—'}</td>
+                  <td>${abhaAadPct ? execBarHtml(abhaAadPct, '#059669') : '—'}</td>
+                  <td>${abhaAadPct ? abhaAadPct + '%' : '—'}</td>
+                  <td>${totGapP !== null && abhaRaw ? (totGapP >= 0 ? totGapP.toLocaleString('en-IN') : '+' + Math.abs(totGapP).toLocaleString('en-IN')) : '—'}</td>
+                  <td>${totGapA !== null && abhaRaw ? (totGapA >= 0 ? totGapA.toLocaleString('en-IN') : '+' + Math.abs(totGapA).toLocaleString('en-IN')) : '—'}</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>`);
+      }
+
+      if (execReportSections.hmis) {
+        // District table
+        const dTrs = DISTRICTS.map(d => {
+          const sub = hmisList.filter(r => r.district === d);
+          const t = sub.length, a = sub.filter(r => r.status === 'Facility is ABDM Enabled').length, p = t - a;
+          const pct = t > 0 ? (a * 100) / t : 0;
+          return `<tr>
+            <td class="left"><strong>${esc(tc(d))}</strong></td>
+            <td>${t}</td>
+            <td style="color:#047857; font-weight:700;">${a}</td>
+            <td style="color:${p > 0 ? '#dc2626' : '#047857'}; font-weight:700;">${p}</td>
+            <td style="width:110px;">${execBarHtml(pct, pct >= 99 ? '#10b981' : (pct >= 90 ? '#2563eb' : '#f59e0b'))}</td>
+            <td style="font-weight:800;">${t > 0 ? pct.toFixed(1) + '%' : '—'}</td>
+          </tr>`;
+        }).join('');
+
+        // Facility Type breakdown
+        const fTypes = [...new Set(hmisList.map(r => r.facilityType).filter(Boolean))].sort();
+        const ftTrs = fTypes.map(ft => {
+          const sub = hmisList.filter(r => r.facilityType === ft);
+          const a = sub.filter(r => r.status === 'Facility is ABDM Enabled').length;
+          const p = sub.length - a;
+          const pct = sub.length > 0 ? ((a * 100) / sub.length).toFixed(1) + '%' : '—';
+          return `<tr><td class="left">${esc(ft)}</td><td>${sub.length}</td><td>${a}</td><td>${p}</td><td style="font-weight:700;">${pct}</td></tr>`;
+        }).join('');
+
+        // HMIS Software breakdown (top 12)
+        const enabledOnly = hmisList.filter(r => r.status === 'Facility is ABDM Enabled');
+        const hmisCount = {};
+        enabledOnly.forEach(r => {
+          const names = r.hmisNames && r.hmisNames.length ? r.hmisNames : ['(blank)'];
+          names.forEach(nm => { hmisCount[nm] = (hmisCount[nm] || 0) + 1; });
+        });
+        const hSorted = Object.entries(hmisCount).sort((a, b) => b[1] - a[1]);
+        const hMax = hSorted.length ? hSorted[0][1] : 1;
+        const hRows = hSorted.slice(0, 12).map(([nm, cnt]) => {
+          const pct = enabledOnly.length > 0 ? ((cnt * 100) / enabledOnly.length).toFixed(1) + '%' : '—';
+          return `<tr><td class="left">${esc(nm)}</td><td style="font-weight:700;">${cnt}</td><td>${pct}</td><td style="width:72px;">${execBarHtml((cnt * 100) / hMax, '#0f3c6e')}</td></tr>`;
+        }).join('');
+        const hMoreNote = hSorted.length > 12 ? `<div style="font-size:9px; color:#64748b; margin-top:2px;">Showing top 12 of ${hSorted.length} HMIS software solutions.</div>` : '';
+
+        parts.push(`
+          <section class="exec-section">
+            <div class="exec-sec-head">
+              <h3><span class="exec-sec-num">${secNo++}</span> HMIS Onboarding Summary (${esc(scopeLbl)})</h3>
+              <span class="exec-sec-tag">Summary Only • Raw Line List Excluded</span>
+            </div>
+            <div class="exec-kpi-grid">
+              <div class="exec-kpi"><div class="exec-kpi-lbl">Approved Facilities</div><div class="exec-kpi-val">${hTot.toLocaleString('en-IN')}</div><div class="exec-kpi-sub">${esc(mode === 'Total' ? 'Public + Private' : mode)}</div></div>
+              <div class="exec-kpi green"><div class="exec-kpi-lbl">ABDM Enabled</div><div class="exec-kpi-val" style="color:#047857;">${hAdp.toLocaleString('en-IN')}</div><div class="exec-kpi-sub">Active HMIS Integrated</div></div>
+              <div class="exec-kpi" style="border-top-color:#dc2626;"><div class="exec-kpi-lbl">Pending Onboarding</div><div class="exec-kpi-val" style="color:#dc2626;">${hPnd.toLocaleString('en-IN')}</div><div class="exec-kpi-sub">To Be Enabled</div></div>
+              <div class="exec-kpi amber"><div class="exec-kpi-lbl">Adoption Rate</div><div class="exec-kpi-val" style="color:#b45309;">${hRate}%</div><div class="exec-kpi-sub">Progress vs Approved</div></div>
+            </div>
+            <div class="exec-tbl-title">District-Wise HMIS Onboarding Status</div>
+            <table class="exec-tbl">
+              <thead><tr><th class="left">District</th><th>Approved</th><th>ABDM Enabled</th><th>Pending</th><th>Progress</th><th>Adoption %</th></tr></thead>
+              <tbody>
+                ${dTrs}
+                <tr class="tot"><td class="left">Grand Total</td><td>${hTot}</td><td>${hAdp}</td><td>${hPnd}</td><td>${execBarHtml(hRate, '#059669')}</td><td>${hRate}%</td></tr>
+              </tbody>
+            </table>
+            <div class="exec-two-col" style="margin-top:8px;">
+              <div>
+                <div class="exec-tbl-title">By Facility Type</div>
+                <table class="exec-tbl">
+                  <thead><tr><th class="left">Type</th><th>Total</th><th>Enabled</th><th>Pend</th><th>%</th></tr></thead>
+                  <tbody>${ftTrs || '<tr><td colspan="5">No data</td></tr>'}</tbody>
+                </table>
+              </div>
+              <div>
+                <div class="exec-tbl-title">By HMIS Software (Enabled Facilities)</div>
+                <table class="exec-tbl">
+                  <thead><tr><th class="left">HMIS / Solution</th><th>Count</th><th>Share</th><th>Bar</th></tr></thead>
+                  <tbody>${hRows || '<tr><td colspan="4">No data</td></tr>'}</tbody>
+                </table>
+                ${hMoreNote}
+              </div>
+            </div>
+          </section>`);
+      }
+
+      if (execReportSections.sns) {
+        const buildSnsHrlRows = kind => {
+          let gAppr = 0, gAct = 0, gP = 0, gT = 0;
+          const trs = DISTRICTS.map(d => {
+            const sub = hmisList.filter(r => r.district === d);
+            const appr = sub.length;
+            const act = sub.filter(r => kind === 'sns' ? (snsByFac[r.hfrId]?.p || 0) > 0 : (hrlByFac[r.hfrId]?.p || 0) > 0).length;
+            const pSum = kind === 'sns' ? sub.reduce((s, r) => s + (snsByFac[r.hfrId]?.p || 0), 0) : (hrlDistP[d] || 0);
+            const tSum = kind === 'sns' ? sub.reduce((s, r) => s + (snsByFac[r.hfrId]?.t || 0), 0) : (hrlDistT[d] || 0);
+            gAppr += appr; gAct += act; gP += pSum; gT += tSum;
+            const pct = appr > 0 ? (act * 100) / appr : 0;
+            return `<tr>
+              <td class="left"><strong>${esc(tc(d))}</strong></td>
+              <td>${appr}</td>
+              <td style="color:#047857; font-weight:700;">${act}</td>
+              <td style="width:70px;">${execBarHtml(pct, kind === 'sns' ? '#0284c7' : '#059669')}</td>
+              <td>${appr > 0 ? pct.toFixed(1) + '%' : '—'}</td>
+              <td style="font-weight:700; color:#047857;">${pSum.toLocaleString('en-IN')}</td>
+              <td>${tSum.toLocaleString('en-IN')}</td>
+            </tr>`;
+          }).join('');
+          if (kind === 'hrl') { gP = periodHrl; gT = allTimeHrl; }
+          const gPct = gAppr > 0 ? ((gAct * 100) / gAppr).toFixed(1) + '%' : '—';
+          return `${trs}<tr class="tot"><td class="left">Grand Total</td><td>${gAppr}</td><td>${gAct}</td><td>${execBarHtml(gAppr > 0 ? (gAct * 100) / gAppr : 0, '#0f3c6e')}</td><td>${gPct}</td><td>${gP.toLocaleString('en-IN')}</td><td>${gT.toLocaleString('en-IN')}</td></tr>`;
+        };
+
+        parts.push(`
+          <section class="exec-section">
+            <div class="exec-sec-head">
+              <h3><span class="exec-sec-num">${secNo++}</span> Scan &amp; Share &amp; Health Records Linked (${esc(scopeLbl)})</h3>
+              <span class="exec-sec-tag">Period: ${esc(period.label)} • Facility Line List Excluded</span>
+            </div>
+            <div class="exec-kpi-grid">
+              <div class="exec-kpi"><div class="exec-kpi-lbl">Active S&amp;S Facilities</div><div class="exec-kpi-val">${snsActiveFac}</div><div class="exec-kpi-sub">of ${hTot} Approved (${hTot > 0 ? ((snsActiveFac * 100) / hTot).toFixed(1) : '0.0'}%)</div></div>
+              <div class="exec-kpi green"><div class="exec-kpi-lbl">OPD Tokens (Period)</div><div class="exec-kpi-val" style="color:#047857;">${periodSns.toLocaleString('en-IN')}</div><div class="exec-kpi-sub">All-Time: ${allTimeSns.toLocaleString('en-IN')}</div></div>
+              <div class="exec-kpi amber"><div class="exec-kpi-lbl">Active HRL Facilities</div><div class="exec-kpi-val" style="color:#b45309;">${hrlActiveFac}</div><div class="exec-kpi-sub">of ${hTot} Approved (${hTot > 0 ? ((hrlActiveFac * 100) / hTot).toFixed(1) : '0.0'}%)</div></div>
+              <div class="exec-kpi blue"><div class="exec-kpi-lbl">Records Linked (Period)</div><div class="exec-kpi-val" style="color:#0f3c6e;">${periodHrl.toLocaleString('en-IN')}</div><div class="exec-kpi-sub">All-Time: ${allTimeHrl.toLocaleString('en-IN')}</div></div>
+            </div>
+            <div class="exec-tbl-title">Scan &amp; Share — District-Wise Summary</div>
+            <table class="exec-tbl">
+              <thead><tr><th class="left">District</th><th>Approved</th><th>Active</th><th>Bar</th><th>Active %</th><th>Period Tokens</th><th>All-Time Tokens</th></tr></thead>
+              <tbody>${buildSnsHrlRows('sns')}</tbody>
+            </table>
+            <div class="exec-tbl-title" style="margin-top:8px;">Health Records Linked (HRL) — District-Wise Summary</div>
+            <table class="exec-tbl">
+              <thead><tr><th class="left">District</th><th>Approved</th><th>Active</th><th>Bar</th><th>Active %</th><th>Period Linked</th><th>All-Time Linked</th></tr></thead>
+              <tbody>${buildSnsHrlRows('hrl')}</tbody>
+            </table>
+          </section>`);
+      }
+
+      document.getElementById('erBodyContent').innerHTML = parts.join('');
+      const shortScope = mode === 'Total' ? 'All Facilities' : (mode === 'Private' ? 'Private' : 'Public');
+      const shortDate = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      document.getElementById('erFootMeta').textContent = `${shortScope}  •  ${period.label}  •  Generated ${shortDate}`;
+    }
+
+    // Track manual edits inside Highlights / Actions so switching radios doesn't silently wipe edits unless Auto-Draft clicked
+    document.addEventListener('input', e => {
+      if (!e.target) return;
+      if (['erHighlightsBox', 'erActionsBox'].includes(e.target.id)) {
+        execReportCustomTextDirty = true;
+      } else if (['erDocTitle', 'erDocSub'].includes(e.target.id)) {
+        execReportTitleDirty = true;
+      }
+    });
+
+    // =====================================================================
     // INIT
     // =====================================================================
     renderExclusions();
@@ -5571,7 +6526,12 @@
     renderP3Dashboard();
     switchPage(getSavedPageNum(), false);
     updateAdminUI(false);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAdminModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const ov = document.getElementById('execReportOverlay');
+      if (ov && !ov.classList.contains('hidden')) closeExecReportStudio();
+      else closeAdminModal();
+    });
     if (window.location.protocol.startsWith('http')) {
       loadSavedDataFolder(true);
     }
